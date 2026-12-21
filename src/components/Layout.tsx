@@ -2,12 +2,13 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { SLOGAN, business } from "../data/catalog";
 import { BrandLockup } from "./Logo";
+import { SkipLink } from "./SkipLink";
 
 const nav = [
-  { to: "/", label: "Home", end: true },
-  { to: "/catalog", label: "Catalog & Pricing", end: false },
-  { to: "/about", label: "About", end: false },
-  { to: "/contact", label: "Contact", end: false },
+  { to: "/merch", label: "Home", end: true },
+  { to: "/merch/catalog", label: "Catalog & Pricing", end: false },
+  { to: "/merch/about", label: "About", end: false },
+  { to: "/merch/contact", label: "Contact", end: false },
 ];
 
 export function Layout() {
@@ -41,9 +42,7 @@ export function Layout() {
 
   return (
     <div className="site">
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
+      <SkipLink />
       <header className="site-header">
         <div className="header-inner">
           <BrandLockup />
@@ -63,13 +62,19 @@ export function Layout() {
                 {item.label}
               </NavLink>
             ))}
-            <Link to="/contact" className="nav-cta">
+            <Link to="/merch/contact" className="nav-cta">
               Request a Quote
+            </Link>
+            <Link to="/" className="nav-switch">
+              What brings you in today?
+            </Link>
+            <Link to="/ebike" className="nav-switch">
+              E-Bike Repair
             </Link>
           </nav>
         </div>
       </header>
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
       <footer className="site-footer">
@@ -96,16 +101,22 @@ export function Layout() {
             <p className="footer-label">Explore</p>
             <ul className="footer-links">
               <li>
-                <Link to="/catalog">Catalog & pricing</Link>
+                <Link to="/merch/catalog">Catalog & pricing</Link>
               </li>
               <li>
-                <Link to="/catalog#estimate">Quote estimator</Link>
+                <Link to="/merch/catalog#estimate">Quote estimator</Link>
               </li>
               <li>
-                <Link to="/about">About</Link>
+                <Link to="/merch/about">About</Link>
               </li>
               <li>
-                <Link to="/contact">Request a quote</Link>
+                <Link to="/merch/contact">Request a quote</Link>
+              </li>
+              <li>
+                <Link to="/">What brings you in today?</Link>
+              </li>
+              <li>
+                <Link to="/ebike">E-Bike Repair</Link>
               </li>
             </ul>
           </div>

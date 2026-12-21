@@ -55,7 +55,7 @@ export function QuoteEstimator({ seed }: { seed: EstimateSeed | null }) {
     const estimate = formatEstimate(selectionToLine(selection));
     if (!estimate.ok) return;
     const params = new URLSearchParams({ draft: estimate.value.block });
-    navigate({ pathname: "/contact", search: params.toString() });
+    navigate({ pathname: "/merch/contact", search: params.toString() });
   }
 
   if (!product) return null;

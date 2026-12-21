@@ -51,10 +51,10 @@ export function AboutPage() {
             </p>
           </div>
           <div className="hero-actions">
-            <Link className="btn btn-navy" to="/catalog">
+            <Link className="btn btn-navy" to="/merch/catalog">
               Catalog & pricing
             </Link>
-            <Link className="btn btn-line" to="/contact">
+            <Link className="btn btn-line" to="/merch/contact">
               Request a quote
             </Link>
           </div>
