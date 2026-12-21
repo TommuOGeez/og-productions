@@ -38,10 +38,10 @@ export function HomePage() {
               vehicle signs, made to order by {business.name}.
             </p>
             <div className="hero-actions">
-              <Link className="btn btn-copper" to="/catalog">
+              <Link className="btn btn-copper" to="/merch/catalog">
                 Catalog & pricing
               </Link>
-              <Link className="btn btn-ghost" to="/contact">
+              <Link className="btn btn-ghost" to="/merch/contact">
                 Request a quote
               </Link>
             </div>
@@ -113,10 +113,10 @@ export function HomePage() {
             <li>Shipping included on apparel, hats, mugs, and stickers</li>
           </ul>
           <div className="hero-actions">
-            <Link className="btn btn-navy" to="/catalog">
+            <Link className="btn btn-navy" to="/merch/catalog">
               See prices
             </Link>
-            <Link className="btn btn-line" to="/contact">
+            <Link className="btn btn-line" to="/merch/contact">
               Contact {business.owner.split(" ")[0]}
             </Link>
           </div>
@@ -141,7 +141,7 @@ export function HomePage() {
             ))}
           </div>
           <p className="section-link">
-            <Link to="/catalog#mockups">Open the full mockup gallery</Link>
+            <Link to="/merch/catalog#mockups">Open the full mockup gallery</Link>
           </p>
         </div>
       </section>

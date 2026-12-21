@@ -1,0 +1,176 @@
+body[data-theme="chooser"] {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(224, 122, 47, 0.16), transparent 28%),
+    radial-gradient(circle at 92% 8%, rgba(196, 92, 38, 0.14), transparent 26%),
+    #1b1d1c;
+  color: #f3efe6;
+}
+
+.chooser {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chooser-top,
+.chooser-foot {
+  width: min(1080px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.chooser-top {
+  padding: 22px 0 0;
+}
+
+.chooser-place {
+  margin: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #d7c4a3;
+}
+
+.chooser-main {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 36px;
+  flex: 1;
+}
+
+.chooser-kicker {
+  margin: 0 0 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e0b48a;
+}
+
+.chooser h1 {
+  margin: 0 0 12px;
+  max-width: 12em;
+  color: #f7f3ea;
+  font-family: "Fraunces", Palatino, Georgia, serif;
+  font-size: clamp(2.4rem, 8vw, 4.4rem);
+}
+
+.chooser-lede {
+  max-width: 38rem;
+  color: #d5d0c6;
+  font-size: 1.08rem;
+}
+
+.chooser-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.chooser-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100%;
+  padding: 22px 20px 20px;
+  text-decoration: none;
+  color: inherit;
+  border: 2px solid transparent;
+}
+
+.chooser-card strong {
+  font-size: clamp(1.55rem, 4vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.chooser-option,
+.chooser-brand,
+.chooser-go {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.chooser-copy {
+  color: inherit;
+  opacity: 0.9;
+  line-height: 1.45;
+}
+
+.chooser-go {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.chooser-merch {
+  background: linear-gradient(165deg, #16325f 0%, #0e2244 78%);
+  color: #f7f3ea;
+  border-color: #e07a2f;
+  border-radius: 24px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+}
+
+.chooser-merch .chooser-option,
+.chooser-merch .chooser-go {
+  color: #f0c09a;
+}
+
+.chooser-merch .chooser-brand {
+  color: #d5deea;
+}
+
+.chooser-merch strong {
+  font-family: "Fraunces", Palatino, Georgia, serif;
+}
+
+.chooser-ebike {
+  background:
+    linear-gradient(180deg, rgba(196, 92, 38, 0.12), transparent 42%),
+    #24211e;
+  color: #f0e6d6;
+  border-color: #8a9a5b;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(215, 196, 163, 0.18);
+}
+
+.chooser-ebike .chooser-option,
+.chooser-ebike .chooser-go {
+  color: #e0a070;
+}
+
+.chooser-ebike .chooser-brand {
+  color: #c9b79a;
+}
+
+.chooser-ebike strong {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.chooser-card:hover,
+.chooser-card:focus-visible {
+  transform: translateY(-2px);
+}
+
+.chooser-foot {
+  padding: 0 0 28px;
+  color: #c9c2b6;
+}
+
+.chooser-foot a {
+  color: #f0c09a;
+}
+
+@media (min-width: 800px) {
+  .chooser-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .chooser-card {
+    min-height: 340px;
+    padding: 28px;
+  }
+}

@@ -39,7 +39,7 @@ export function LogoMark({
 
 export function BrandLockup({ tone = "light" }: { tone?: "ink" | "light" }) {
   return (
-    <Link to="/" className={`brand brand-${tone}`}>
+    <Link to="/merch" className={`brand brand-${tone}`}>
       <LogoMark tone={tone} size={52} />
       <span className="brand-text">
         <span className="brand-name">OG Productions</span>

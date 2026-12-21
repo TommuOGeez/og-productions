@@ -57,10 +57,10 @@ export function CatalogPage() {
           mockup, is the amount you pay.
         </p>
         <div className="hero-actions">
-          <a className="btn btn-navy" href="#estimate">
+          <Link className="btn btn-navy" to="/merch/catalog#estimate">
             Build an estimate
-          </a>
-          <Link className="btn btn-line" to="/contact">
+          </Link>
+          <Link className="btn btn-line" to="/merch/contact">
             Request a quote
           </Link>
         </div>
@@ -68,9 +68,9 @@ export function CatalogPage() {
 
       <nav className="subnav" aria-label="Catalog sections">
         {jumps.map(([id, label]) => (
-          <a key={id} href={`#${id}`}>
+          <Link key={id} to={`/merch/catalog#${id}`}>
             {label}
-          </a>
+          </Link>
         ))}
       </nav>
 

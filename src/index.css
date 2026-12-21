@@ -191,6 +191,7 @@ a {
   font-weight: 600;
   padding: 8px 12px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 
 .nav a[aria-current="page"] {
@@ -201,6 +202,13 @@ a {
   background: var(--copper-deep);
   color: white !important;
   margin-left: 6px;
+}
+
+.nav-switch {
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  color: var(--copper-soft) !important;
+  padding: 8px 8px !important;
 }
 
 .nav-toggle {
@@ -1064,6 +1072,17 @@ textarea {
   outline-color: var(--copper-soft);
 }
 
+@media (max-width: 1280px) {
+  .brand-slogan {
+    display: none;
+  }
+
+  .nav a {
+    padding: 8px 8px;
+    font-size: 0.92rem;
+  }
+}
+
 @media (max-width: 980px) {
   .hero-grid,
   .steps,
@@ -1132,7 +1151,8 @@ textarea {
   }
 
   .nav a,
-  .nav-cta {
+  .nav-cta,
+  .nav-switch {
     margin-left: 0;
   }
 }
