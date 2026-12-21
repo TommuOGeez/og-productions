@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img">
+  <rect width="1024" height="1024" fill="#e6e2da" />
+  <ellipse cx="512" cy="900" rx="280" ry="28" fill="#000" opacity="0.08" />
+  
+    <path d="M250 230c70 0 120 30 150 80 24 40 30 50 24 100-8 54-36 80-80 104-48 26-70 18-118 8-50-10-84-16-116-58-32-42-22-84-8-130 16-52 44-80 86-96 24-10 42-12 62-8z" fill="#fffcf8" stroke="#1e4b8c" stroke-width="8" />
+    
+    <g>
+      <circle cx="250" cy="360" r="78" fill="#fffcf8" stroke="#1e4b8c" stroke-width="6.24" />
+      <text x="250" y="353.76" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="56.16" font-weight="700" fill="#1e4b8c">OG</text>
+      <path d="M201.64 381.84000000000003c12.48 -21.840000000000003 26.520000000000003 -21.840000000000003 37.44 0 6.24 12.48 12.48 9.36 21.840000000000003 0" fill="none" stroke="#e07a2f" stroke-width="6.24" stroke-linecap="round" />
+      <path d="M264.04 395.88 l11.934000000000001 -26.520000000000003 l11.934000000000001 26.520000000000003 z" fill="#1e4b8c" />
+    </g>
+    <g transform="translate(80 40) scale(0.72)">
+      
+    <rect x="300" y="120" width="424" height="760" rx="28" fill="#16325f" />
+    <rect x="348" y="170" width="328" height="180" rx="16" fill="#8fb4d4" />
+    <rect x="348" y="390" width="328" height="420" rx="12" fill="#122848" />
+    
+        <rect x="400" y="480" width="220" height="280" rx="14" fill="#fffcf8" />
+        
+    <g>
+      <circle cx="510" cy="590" r="64" fill="#fffcf8" stroke="#1e4b8c" stroke-width="5.12" />
+      <text x="510" y="584.88" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="46.08" font-weight="700" fill="#1e4b8c">OG</text>
+      <path d="M470.32 607.92c10.24 -17.92 21.76 -17.92 30.72 0 5.12 10.24 10.24 7.68 17.92 0" fill="none" stroke="#e07a2f" stroke-width="5.12" stroke-linecap="round" />
+      <path d="M521.52 619.44 l9.792000000000002 -21.76 l9.792000000000002 21.76 z" fill="#1e4b8c" />
+    </g>
+      
+  
+    </g>
+  
+</svg>

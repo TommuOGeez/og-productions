@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img">
+  <rect width="1024" height="1024" fill="#e6e2da" />
+  <ellipse cx="512" cy="900" rx="280" ry="28" fill="#000" opacity="0.08" />
+  
+    <path d="M690 390c150 10 150 250 0 270" fill="none" stroke="#dedad3" stroke-width="46" stroke-linecap="round" />
+    <path d="M690 410c96 8 96 210 0 228" fill="none" stroke="#fffcf8" stroke-width="22" />
+    <rect x="250" y="250" width="470" height="520" rx="46" fill="#fffcf8" />
+    <ellipse cx="485" cy="250" rx="235" ry="58" fill="#fffcf8" stroke="#e4e0d8" />
+    <ellipse cx="485" cy="250" rx="180" ry="38" fill="#f3f0ea" />
+    
+    
+    <g>
+      <circle cx="485" cy="470" r="120" fill="#fffcf8" stroke="#1e4b8c" stroke-width="9.6" />
+      <text x="485" y="460.4" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="86.39999999999999" font-weight="700" fill="#1e4b8c">OG</text>
+      <path d="M410.6 503.6c19.2 -33.6 40.800000000000004 -33.6 57.599999999999994 0 9.6 19.2 19.2 14.399999999999999 33.6 0" fill="none" stroke="#e07a2f" stroke-width="9.6" stroke-linecap="round" />
+      <path d="M506.6 525.2 l18.360000000000003 -40.800000000000004 l18.360000000000003 40.800000000000004 z" fill="#1e4b8c" />
+    </g>
+    <text x="485" y="650" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="42" font-weight="700" fill="#1e4b8c" letter-spacing="2">OG PRODUCTIONS</text>
+    <text x="485" y="692" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#e07a2f" letter-spacing="3">FLORENCE, OREGON</text>
+  
+  
+</svg>

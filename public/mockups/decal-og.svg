@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img">
+  <rect width="1024" height="1024" fill="#e6e2da" />
+  <ellipse cx="512" cy="900" rx="280" ry="28" fill="#000" opacity="0.08" />
+  
+    <rect x="300" y="120" width="424" height="760" rx="28" fill="#16325f" />
+    <rect x="348" y="170" width="328" height="180" rx="16" fill="#8fb4d4" />
+    <rect x="348" y="390" width="328" height="420" rx="12" fill="#122848" />
+    
+    <rect x="372" y="420" width="280" height="370" rx="18" fill="#fffcf8" />
+    
+    <g>
+      <circle cx="512" cy="540" r="90" fill="#fffcf8" stroke="#1e4b8c" stroke-width="7.2" />
+      <text x="512" y="532.8" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="64.8" font-weight="700" fill="#1e4b8c">OG</text>
+      <path d="M456.2 565.2c14.4 -25.200000000000003 30.6 -25.200000000000003 43.199999999999996 0 7.2 14.4 14.4 10.799999999999999 25.200000000000003 0" fill="none" stroke="#e07a2f" stroke-width="7.2" stroke-linecap="round" />
+      <path d="M528.2 581.4 l13.770000000000001 -30.6 l13.770000000000001 30.6 z" fill="#1e4b8c" />
+    </g>
+    <text x="512" y="680" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="26" font-weight="700" fill="#1e4b8c">OG PRODUCTIONS</text>
+    <text x="512" y="716" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#e07a2f" letter-spacing="2">FLORENCE, OREGON</text>
+    <text x="512" y="860" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#fffcf8">CAR DOOR</text>
+  
+  
+</svg>
