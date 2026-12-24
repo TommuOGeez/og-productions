@@ -117,6 +117,9 @@ export function EbikeLayout() {
               <li>
                 <Link to="/merch">OG Productions merch</Link>
               </li>
+              <li>
+                <Link to="/shops">Online shops</Link>
+              </li>
             </ul>
           </div>
         </div>

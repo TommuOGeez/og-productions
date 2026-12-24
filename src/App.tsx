@@ -13,6 +13,7 @@ import { ContactPage } from "./pages/Contact";
 import { HomePage } from "./pages/Home";
 import { LandingPage } from "./pages/Landing";
 import { NotFoundPage } from "./pages/NotFound";
+import { ShopsPage } from "./pages/Shops";
 
 function ThemeSync() {
   const { pathname } = useLocation();
@@ -41,6 +42,7 @@ export default function App() {
       <ThemeSync />
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/shops" element={<ShopsPage />} />
         <Route path="/merch" element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="catalog" element={<CatalogPage />} />

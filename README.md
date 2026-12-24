@@ -45,3 +45,14 @@ npm run preview
 - Publish directory: `dist`
 
 Unknown paths still rewrite to `index.html`. Hash routes such as `/#/merch` and `/#/ebike` never depend on that rewrite, so a refresh cannot 404.
+
+## Search engine pages (added Dec 24, 2026)
+
+`scripts/seo-pages.mjs` runs at the end of `npm run build` and writes a static HTML file for each route with its own title, description, canonical URL, Open Graph and Twitter tags, JSON-LD, and noscript links:
+
+- `/merch/`, `/merch/catalog/`, `/merch/about/`, `/merch/contact/`
+- `/ebike/`, `/ebike/services/`, `/ebike/about/`, `/ebike/contact/`
+- `/shops/` — links to the Redbubble, TeePublic, Gumroad, and Payhip shops
+- `/robots.txt` and `/sitemap.xml`
+
+`src/lib/cleanPaths.ts` maps a clean path with no hash onto the matching hash route, so old `/#/...` links keep working. Page titles and descriptions for these files live in `scripts/seo-pages.mjs`; shop URLs live in `src/data/shops.ts`.

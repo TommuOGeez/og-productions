@@ -1,0 +1,32 @@
+.shops-main {
+  text-align: left;
+}
+
+.shops-list,
+.shops-picks {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.shops-item {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+}
+
+.shops-item strong {
+  font-size: 1.2rem;
+}
+
+.shops-main h2 {
+  margin-top: 2rem;
+}
+
+.shops-local {
+  margin-top: 2rem;
+}

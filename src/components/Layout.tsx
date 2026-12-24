@@ -116,6 +116,9 @@ export function Layout() {
                 <Link to="/">What brings you in today?</Link>
               </li>
               <li>
+                <Link to="/shops">Online shops</Link>
+              </li>
+              <li>
                 <Link to="/ebike">E-Bike Repair</Link>
               </li>
             </ul>

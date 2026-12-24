@@ -54,6 +54,9 @@ export function LandingPage() {
       </main>
       <footer className="chooser-foot">
         <p>
+          <Link to="/shops">OG Productions online shops: Redbubble, TeePublic, Gumroad</Link>
+        </p>
+        <p>
           Both shops are run by Thomas Penacho in Florence, Oregon. Email{" "}
           <a href="mailto:thomas.penacho@gmail.com">thomas.penacho@gmail.com</a>.
         </p>
