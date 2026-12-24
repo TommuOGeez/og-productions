@@ -4,7 +4,7 @@ import { usePageMeta } from "../lib/usePageMeta";
 export function LandingPage() {
   usePageMeta(
     "What brings you in today? — Florence, Oregon",
-    "Thomas Penacho in Florence, Oregon: custom stickers, decals, and merch from OG Productions, or e-bike repair and service from Florence E-Bike Repair.",
+    "Tommy in Florence, Oregon: custom stickers, decals, and merch from OG Productions, or e-bike repair and service from Florence E-Bike Repair.",
   );
 
   return (
@@ -20,7 +20,7 @@ export function LandingPage() {
         Skip to content
       </a>
       <header className="chooser-top">
-        <p className="chooser-place">Thomas Penacho · Florence, Oregon</p>
+        <p className="chooser-place">Tommy · Florence, Oregon</p>
       </header>
       <main id="main" className="chooser-main" tabIndex={-1}>
         <p className="chooser-kicker">Two local shops, one door</p>
@@ -57,7 +57,7 @@ export function LandingPage() {
           <Link to="/shops">OG Productions online shops: Redbubble, TeePublic, Gumroad</Link>
         </p>
         <p>
-          Both shops are run by Thomas Penacho in Florence, Oregon. Email{" "}
+          Both shops are run by Tommy in Florence, Oregon. Email{" "}
           <a href="mailto:thomas.penacho@gmail.com">thomas.penacho@gmail.com</a>.
         </p>
       </footer>

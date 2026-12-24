@@ -11,7 +11,7 @@ export function ShopsPage() {
   return (
     <div className="chooser">
       <header className="chooser-top">
-        <p className="chooser-place">Thomas Penacho · Florence, Oregon</p>
+        <p className="chooser-place">Tommy · Florence, Oregon</p>
       </header>
       <main id="main" className="chooser-main shops-main" tabIndex={-1}>
         <p className="chooser-kicker">OG Productions online shops</p>
@@ -50,7 +50,7 @@ export function ShopsPage() {
       </main>
       <footer className="chooser-foot">
         <p>
-          OG Productions is run by Thomas Penacho in Florence, Oregon. Email{" "}
+          OG Productions is run by Tommy in Florence, Oregon. Email{" "}
           <a href="mailto:thomas.penacho@gmail.com">thomas.penacho@gmail.com</a>.
         </p>
       </footer>

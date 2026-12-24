@@ -1,4 +1,4 @@
-# Thomas Penacho — Florence, Oregon
+# Tommy — Florence, Oregon
 
 One static site for two local businesses:
 

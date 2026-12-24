@@ -8,7 +8,7 @@ export const SLOGAN = "Any idea, any item, anything, anywhere";
 
 export const business = {
   name: "OG Productions",
-  owner: "Thomas Penacho",
+  owner: "Tommy",
   place: "Florence, Oregon",
   email: "thomas.penacho@gmail.com",
 } as const;
@@ -192,10 +192,10 @@ export const groups: ProductGroup[] = [
   },
 ];
 
-const shirtFront: TierPrices = { qty1: 16, qty12: 15, qty24: 15 };
-const shirtBoth: TierPrices = { qty1: 24, qty12: 23, qty24: 23 };
+const shirtFront: TierPrices = { qty1: 16, qty12: 15, qty24: 14 };
+const shirtBoth: TierPrices = { qty1: 24, qty12: 23, qty24: 22 };
 const shirtFrontPremium: TierPrices = { qty1: 20, qty12: 19, qty24: 18 };
-const shirtBothPremium: TierPrices = { qty1: 27, qty12: 26, qty24: 26 };
+const shirtBothPremium: TierPrices = { qty1: 27, qty12: 26, qty24: 25 };
 
 const jacketFront: TierPrices = { qty1: 38, qty12: 37, qty24: 36 };
 const jacketBoth: TierPrices = { qty1: 45, qty12: 44, qty24: 43 };
@@ -312,8 +312,8 @@ export const products: Product[] = [
         label: "1 logo",
         description: "One logo on the mug.",
         prices: {
-          standard: { qty1: 14, qty12: 13, qty24: 13 },
-          premium: { qty1: 17, qty12: 16, qty24: 16 },
+          standard: { qty1: 14, qty12: 13, qty24: 12 },
+          premium: { qty1: 17, qty12: 16, qty24: 15 },
         },
       },
     ],

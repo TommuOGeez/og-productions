@@ -56,10 +56,10 @@ describe("verified retail prices", () => {
       );
     };
 
-    expectPrice("shirts", "standard", "front", [16, 15, 15]);
-    expectPrice("shirts", "standard", "both", [24, 23, 23]);
+    expectPrice("shirts", "standard", "front", [16, 15, 14]);
+    expectPrice("shirts", "standard", "both", [24, 23, 22]);
     expectPrice("shirts", "premium", "front", [20, 19, 18]);
-    expectPrice("shirts", "premium", "both", [27, 26, 26]);
+    expectPrice("shirts", "premium", "both", [27, 26, 25]);
 
     expectPrice("jackets", "standard", "front", [38, 37, 36]);
     expectPrice("jackets", "standard", "both", [45, 44, 43]);
@@ -68,8 +68,8 @@ describe("verified retail prices", () => {
     expectPrice("jackets", "premium", "both", [60, 59, 58]);
     expectPrice("jackets", "premium", "sleeves", [76, 75, 74]);
 
-    expectPrice("mugs", "standard", "logo", [14, 13, 13]);
-    expectPrice("mugs", "premium", "logo", [17, 16, 16]);
+    expectPrice("mugs", "standard", "logo", [14, 13, 12]);
+    expectPrice("mugs", "premium", "logo", [17, 16, 15]);
     expectPrice("hats", "standard", "logo", [28, 24, 23]);
     expectPrice("hats", "premium", "logo", [32, 28, 27]);
 
@@ -132,7 +132,7 @@ describe("verified retail prices", () => {
     assert.equal(unitPrice(front.prices.standard, 11), 16);
     assert.equal(unitPrice(front.prices.standard, 12), 15);
     assert.equal(unitPrice(front.prices.standard, 23), 15);
-    assert.equal(unitPrice(front.prices.standard, 24), 15);
+    assert.equal(unitPrice(front.prices.standard, 24), 14);
     assert.equal(tierLabel(11), "1–11");
     assert.equal(tierLabel(12), "12–23");
     assert.equal(tierLabel(24), "24+");
@@ -254,7 +254,7 @@ describe("verified retail prices", () => {
 
   it("keeps the slogan, owner, and mockup files", () => {
     assert.equal(SLOGAN, "Any idea, any item, anything, anywhere");
-    assert.equal(business.owner, "Thomas Penacho");
+    assert.equal(business.owner, "Tommy");
     assert.equal(business.place, "Florence, Oregon");
     assert.equal(business.email, "thomas.penacho@gmail.com");
     assert.equal(money(1200), "$1,200");

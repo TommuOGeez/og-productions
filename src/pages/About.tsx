@@ -5,7 +5,7 @@ import { usePageMeta } from "../lib/usePageMeta";
 export function AboutPage() {
   usePageMeta(
     `About ${business.owner} | ${business.name}`,
-    "Thomas Penacho runs OG Productions in Florence, Oregon, making custom merch for coastal businesses with no minimum order.",
+    "Tommy runs OG Productions in Florence, Oregon, making custom merch for coastal businesses with no minimum order.",
   );
 
   return (
@@ -20,7 +20,7 @@ export function AboutPage() {
           <blockquote className="pull">{SLOGAN}</blockquote>
           <div className="prose">
             <p>
-              Thomas works directly with people on the Oregon Coast: marinas, campgrounds, shops,
+              Tommy works directly with people on the Oregon Coast: marinas, campgrounds, shops,
               crews, and other local businesses that want a clean mark on their own gear. You talk
               to him, not a catalog desk.
             </p>

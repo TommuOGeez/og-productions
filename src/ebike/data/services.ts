@@ -5,7 +5,7 @@
  */
 
 export const pricingDisclaimer =
-  "Prices are starting labor estimates in US dollars. Parts are quoted separately. Thomas confirms the price before any work begins.";
+  "Prices are starting labor estimates in US dollars. Parts are quoted separately. We confirm the price before any work begins.";
 
 export type ServiceCategoryId =
   | "electrical"

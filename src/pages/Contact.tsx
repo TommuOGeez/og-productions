@@ -13,7 +13,7 @@ const checklist = [
 export function ContactPage() {
   usePageMeta(
     `Request a Quote | ${business.name}`,
-    "Request a quote from Thomas Penacho at OG Productions in Florence, Oregon. A free mockup comes before any invoice.",
+    "Request a quote from OG Productions in Florence, Oregon. A free mockup comes before any invoice.",
   );
 
   const [params] = useSearchParams();

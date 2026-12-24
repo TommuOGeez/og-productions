@@ -1,5 +1,5 @@
 /**
- * Online shops run by Thomas Penacho. URLs verified Dec 24, 2026.
+ * Online shops run by OG Productions. URLs verified Dec 24, 2026.
  * Payhip is listed but has no products until a payout method is connected there.
  */
 export const SITE_ORIGIN = "https://og-productions-itv1.onrender.com";

@@ -4,7 +4,7 @@
  */
 export const business = {
   name: "Florence E-Bike Repair",
-  owner: "Thomas Penacho",
+  owner: "Tommy",
   email: "thomas.penacho@gmail.com",
   phone: "",
   city: "Florence",
