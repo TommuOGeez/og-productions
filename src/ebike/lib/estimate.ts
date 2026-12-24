@@ -15,7 +15,7 @@ export type EstimateLine = {
   id: string;
   label: string;
   laborType: LaborType;
-  /** "$65/hr", "$85/hr", or "Free". */
+  /** "$40/hr", "$50/hr", or "Free". */
   rate: string;
   detail?: string;
 };
@@ -23,7 +23,7 @@ export type EstimateLine = {
 export type Estimate = {
   lines: EstimateLine[];
   notes: string[];
-  /** Hourly rates that apply to the selection, e.g. "Mechanical $65/hr". */
+  /** Hourly rates that apply to the selection, e.g. "Mechanical $40/hr". */
   rates: string[];
   bike: BikeType;
   categoryIds: ServiceCategoryId[];

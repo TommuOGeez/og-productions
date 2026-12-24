@@ -4,7 +4,7 @@
  */
 
 export const pricingDisclaimer =
-  "Mechanical labor is $65 per hour and electrical/electronic labor is $85 per hour, the same rate across every service of that kind. Test rides are free. Parts are quoted separately. We confirm the estimate before any work begins.";
+  "Mechanical labor is $40 per hour and electrical/electronic labor is $50 per hour, the same rate across every service of that kind. Test rides are free. Parts are quoted separately. We confirm the estimate before any work begins.";
 
 export type ServiceCategoryId =
   | "electrical"
@@ -20,8 +20,8 @@ export type DiagnosticGroup = "electrical" | "battery";
 export type LaborType = "mechanical" | "electrical" | "free";
 
 export const laborRates: Record<LaborType, number> = {
-  mechanical: 65,
-  electrical: 85,
+  mechanical: 40,
+  electrical: 50,
   free: 0,
 };
 
@@ -31,7 +31,7 @@ export const laborTypeLabels: Record<LaborType, string> = {
   free: "Test ride",
 };
 
-/** "$65/hr", "$85/hr", or "Free". */
+/** "$40/hr", "$50/hr", or "Free". */
 export function rateLabel(laborType: LaborType): string {
   return laborType === "free" ? "Free" : "$" + laborRates[laborType] + "/hr";
 }

@@ -12,7 +12,7 @@ import {
 export function EbikeServicesPage() {
   usePageMeta(
     `Services & Pricing · ${business.name}`,
-    "E-bike repair in Florence, Oregon: mechanical labor $65/hr, electrical/electronic labor $85/hr, and free test rides. Parts quoted separately. Pick your services and request a repair.",
+    "E-bike repair in Florence, Oregon: mechanical labor $40/hr, electrical/electronic labor $50/hr, and free test rides. Parts quoted separately. Pick your services and request a repair.",
   );
 
   return (
