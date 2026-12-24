@@ -128,7 +128,7 @@ export function Layout() {
           <p>
             Orders can start at one shirt, jacket, mug, or hat. Shipping is included on shirts,
             jackets, mugs, hats, and die-cut sticker packs. Shipping for custom decals, bumper
-            stickers, car door decals, and magnetic door signs is confirmed on the quote. Sizes
+            stickers, and car door decals is confirmed on the quote. Sizes
             2XL and up add $3 per size step on shirts and jackets.
           </p>
           <p>

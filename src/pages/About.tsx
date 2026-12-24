@@ -26,7 +26,7 @@ export function AboutPage() {
             </p>
             <p>
               The work is shirts, zip hoodie jackets, ceramic mugs, embroidered hats, die-cut
-              stickers, custom decals, bumper stickers, car door decals, and magnetic door signs.
+              stickers, custom decals, bumper stickers, and car door decals.
               If you already have a logo,
               send the file. If you have a rough idea and no finished artwork, ask for an original
               design. Either way, a free mockup comes before any invoice.
@@ -34,14 +34,14 @@ export function AboutPage() {
             <p>
               Prices are listed up front. You can order a single shirt, jacket, mug, or hat.
               Shipping is included on shirts, jackets, mugs, hats, and die-cut sticker packs.
-              Shipping for custom decals, bumper stickers, car door decals, and magnetic door signs
+              Shipping for custom decals, bumper stickers, and car door decals
               is confirmed on the quote. Sizes 2XL and up add $3 per size step on shirts and
               jackets. Oregon has no general statewide sales tax.
             </p>
             <p>
               Production starts after the invoice is paid. After that, shirts, jackets, hats, and
               mugs usually arrive in about one to three weeks. Sticker packs are often sooner,
-              commonly within about a week. Vehicle signs are scheduled when the quote is confirmed.
+              commonly within about a week.
               Those are working estimates, not guaranteed dates. When a piece ships, you get the
               tracking number.
             </p>

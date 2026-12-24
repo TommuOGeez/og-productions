@@ -92,20 +92,6 @@ const files = {
     <text x="500" y="698" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="${copper}" letter-spacing="3">FLORENCE, OREGON</text>
   `),
   "sticker-yours.svg": sticker(yourCopy(500, 470, 460)),
-  "magnet-og.svg": studioFrame(door(`
-    <rect x="400" y="470" width="220" height="293" rx="16" fill="${paper}" />
-    ${mark(510, 580, 70)}
-    <text x="510" y="690" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="22" font-weight="700" fill="${ink}">OG</text>
-    <text x="512" y="860" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="${paper}">9×12 PAIR</text>
-  `)),
-  "magnet-yours.svg": studioFrame(door(`
-    <rect x="400" y="470" width="220" height="293" rx="16" fill="${paper}" />
-    <rect x="424" y="520" width="172" height="180" rx="12" fill="none" stroke="${dash}" stroke-width="5" stroke-dasharray="10 8" />
-    <text x="510" y="600" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="${deep}">YOUR</text>
-    <text x="510" y="632" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="${deep}">LOGO</text>
-    <text x="510" y="664" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="${deep}">HERE</text>
-    <text x="512" y="860" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="${paper}">9×12 PAIR</text>
-  `)),
   "decal-og.svg": studioFrame(door(`
     <rect x="372" y="420" width="280" height="370" rx="18" fill="${paper}" />
     ${mark(512, 540, 90)}

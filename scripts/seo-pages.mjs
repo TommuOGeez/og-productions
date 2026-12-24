@@ -21,7 +21,7 @@ const ogOrg = {
   email: EMAIL,
   founder: { "@type": "Person", name: "Tommy" },
   description:
-    "Custom shirts, jackets, mugs, hats, stickers, decals, and vehicle signs made to order in Florence, Oregon.",
+    "Custom shirts, jackets, mugs, hats, stickers, and decals made to order in Florence, Oregon.",
   address: { "@type": "PostalAddress", addressLocality: "Florence", addressRegion: "OR", addressCountry: "US" },
   areaServed: "Florence, Oregon and the Oregon Coast",
   sameAs: shops.map((s) => s[1]),
@@ -70,9 +70,9 @@ const pages = [
   {
     route: "/merch",
     title: "OG Productions — Any idea, any item, anything, anywhere",
-    description: "Custom shirts, jackets, mugs, hats, stickers, decals, and vehicle signs from OG Productions in Florence, Oregon.",
+    description: "Custom shirts, jackets, mugs, hats, stickers, and decals from OG Productions in Florence, Oregon.",
     h1: "OG Productions — custom merch in Florence, Oregon",
-    body: "Custom merch and branded gear for Oregon Coast businesses, marinas, campgrounds, shops, and local crews. Screen printed shirts and zip hoodies, embroidered shirts and jackets, plus mugs, hats, stickers, custom decals, and vehicle signs, made to order. Free mockup before you pay.",
+    body: "Custom merch and branded gear for Oregon Coast businesses, marinas, campgrounds, shops, and local crews. Screen printed shirts and zip hoodies, embroidered shirts and jackets, plus mugs, hats, stickers, and custom decals, made to order. Free mockup before you pay.",
     links: merchLinks,
     ld: [ogOrg],
   },
@@ -80,9 +80,9 @@ const pages = [
     route: "/merch/catalog",
     title: "Catalog & Pricing | OG Productions",
     description:
-      "Standard and Premium prices for OG Productions screen printed and embroidered shirts and zip hoodies, plus mugs, embroidered hats, stickers, custom decals, and vehicle signs in Florence, Oregon.",
+      "Standard and Premium prices for OG Productions screen printed and embroidered shirts and zip hoodies, plus mugs, embroidered hats, stickers, and custom decals in Florence, Oregon.",
     h1: "OG Productions catalog and pricing",
-    body: "Shirts and zip hoodies are screen printed, with embroidered shirts and jackets priced separately. Hats are embroidered. Standard and Premium prices for shirts, zip hoodies, mugs, hats, stickers, custom decals, and vehicle signs. Orders can start at one item.",
+    body: "Shirts and zip hoodies are screen printed, with embroidered shirts and jackets priced separately. Hats are embroidered. Standard and Premium prices for shirts, zip hoodies, mugs, hats, stickers, and custom decals. Orders can start at one item.",
     links: merchLinks,
     ld: [ogOrg],
   },

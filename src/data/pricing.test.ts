@@ -122,9 +122,6 @@ describe("verified retail prices", () => {
       ],
     );
 
-    const magnets = products.find((item) => item.id === "magnets");
-    assert.ok(magnets && magnets.kind === "pair" && magnets.pairPrice === 25);
-    assert.equal(magnets.shipping, "confirmed-on-quote");
     assert.equal(fourInch.shipping, "confirmed-on-quote");
     assert.equal(bumpers.shipping, "confirmed-on-quote");
     assert.equal(doorDecals.shipping, "confirmed-on-quote");
@@ -210,7 +207,7 @@ describe("verified retail prices", () => {
     assert.equal(result.ok, false);
   });
 
-  it("prices sticker packs, in-house decals, and vehicle pairs", () => {
+  it("prices sticker packs and in-house decals", () => {
     assert.equal(
       total({ kind: "pack", productId: "stickers", packId: "10", packCount: 2 }),
       72,
@@ -243,15 +240,6 @@ describe("verified retail prices", () => {
       total({ kind: "choice", productId: "door-decals", optionId: "pair", optionCount: 2 }),
       80,
     );
-    assert.equal(total({ kind: "pair", productId: "magnets", pairs: 2 }), 50);
-
-    const magnet = formatEstimate({ kind: "pair", productId: "magnets", pairs: 1 });
-    assert.equal(magnet.ok, true);
-    if (magnet.ok) {
-      assert.match(magnet.value.block, /confirmed on the quote/i);
-      assert.doesNotMatch(magnet.value.block, /shipping included/i);
-    }
-
     const bumper = formatEstimate({
       kind: "choice",
       productId: "bumpers",
@@ -413,5 +401,14 @@ describe("screen printed and embroidered clothing", () => {
         }
       }
     }
+  });
+});
+
+describe("no magnetic signs", () => {
+  it("does not list magnetic signs or magnets anywhere in the catalog data", () => {
+    const blob = JSON.stringify({ products, groups, gallery, featured }).toLowerCase();
+    assert.equal(blob.includes("magnet"), false);
+    assert.equal(products.some((item) => item.id === "magnets"), false);
+    assert.equal(groups.some((group) => group.id === "signs"), false);
   });
 });

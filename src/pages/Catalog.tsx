@@ -22,7 +22,6 @@ const jumps = [
   ["hats", "Embroidered Hats"],
   ["stickers", "Stickers"],
   ["decals", "Decals"],
-  ["signs", "Signs"],
   ["mockups", "Mockups"],
   ["estimate", "Estimate"],
 ] as const;
@@ -30,7 +29,7 @@ const jumps = [
 export function CatalogPage() {
   usePageMeta(
     "Catalog & Pricing | OG Productions",
-    "Standard and Premium prices for OG Productions screen printed and embroidered shirts and zip hoodies, plus mugs, embroidered hats, stickers, custom decals, and vehicle signs in Florence, Oregon.",
+    "Standard and Premium prices for OG Productions screen printed and embroidered shirts and zip hoodies, plus mugs, embroidered hats, stickers, and custom decals in Florence, Oregon.",
   );
   const [seed, setSeed] = useState<EstimateSeed | null>(null);
 
@@ -55,8 +54,7 @@ export function CatalogPage() {
           Shirts and zip hoodie jackets are screen printed, and embroidered shirts and jackets
           are priced separately. Hats are embroidered. Shirt, jacket, mug, and hat prices are per
           item at three quantity breaks: 1–11, 12–23, and 24 or more. Stickers are priced by the pack. Custom decals are $5 each. Bumper
-          stickers and car door decals are priced for one design. Magnetic door signs are priced
-          by the pair. The estimator uses these same prices. The invoice, after you approve the
+          stickers and car door decals are priced for one design. The estimator uses these same prices. The invoice, after you approve the
           mockup, is the amount you pay.
         </p>
         <div className="hero-actions">
@@ -118,7 +116,7 @@ export function CatalogPage() {
           <h2>Mockup gallery</h2>
           <p>
             Product photos show OG Productions samples and Your Logo Here / Your Brand Here
-            placements. Placement guides cover stickers, custom decals, vehicle signs, and the
+            placements. Placement guides cover stickers, custom decals, and the
             spots that do not have a photo yet. Your own artwork is mocked up free before you pay.
           </p>
         </div>

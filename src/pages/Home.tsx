@@ -20,7 +20,7 @@ const steps = [
 export function HomePage() {
   usePageMeta(
     `${business.name} — ${SLOGAN}`,
-    "Custom shirts, jackets, mugs, hats, stickers, decals, and vehicle signs from OG Productions in Florence, Oregon.",
+    "Custom shirts, jackets, mugs, hats, stickers, and decals from OG Productions in Florence, Oregon.",
   );
 
   const photos = gallery.filter((item) => item.kind === "photo");
@@ -34,8 +34,7 @@ export function HomePage() {
             <h1>{SLOGAN}</h1>
             <p className="lede">
               Custom merch and branded gear for Oregon Coast businesses, marinas, campgrounds,
-              shops, and local crews. Shirts, zip hoodies, mugs, hats, stickers, custom decals, and
-              vehicle signs, made to order by {business.name}.
+              shops, and local crews. Shirts, zip hoodies, mugs, hats, stickers, and custom decals, made to order by {business.name}.
             </p>
             <div className="hero-actions">
               <Link className="btn btn-copper" to="/merch/catalog">

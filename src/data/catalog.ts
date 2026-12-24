@@ -200,15 +200,6 @@ export const groups: ProductGroup[] = [
       "These are shipped pieces. Installation is not included.",
     ],
   },
-  {
-    id: "signs",
-    title: "Vehicle magnetic door signs",
-    lede: "A pair of 9×12 inch magnetic door signs. Shipping is confirmed on your quote.",
-    notes: [
-      "Larger sizes are quoted before the mockup is approved.",
-      "These are shipped pieces. Installation is not included.",
-    ],
-  },
 ];
 
 const shirtFront: TierPrices = { qty1: 16, qty12: 15, qty24: 14 };
@@ -543,16 +534,6 @@ export const products: Product[] = [
       },
     ],
   },
-  {
-    kind: "pair",
-    id: "magnets",
-    groupId: "signs",
-    name: "Vehicle magnetic door signs",
-    summary: "A pair of 9×12 inch magnetic door signs.",
-    pairPrice: 25,
-    sizeLabel: "9×12 inch pair",
-    shipping: "confirmed-on-quote",
-  },
 ];
 
 export const gallery: GalleryImage[] = [
@@ -657,26 +638,6 @@ export const gallery: GalleryImage[] = [
     kind: "guide",
   },
   {
-    id: "magnet-og",
-    groupId: "signs",
-    src: "/mockups/magnet-og.svg",
-    alt: "Illustration of a 9 by 12 inch magnetic door sign with the OG Productions mark.",
-    caption: "Placement guide: 9×12 inch magnetic door sign.",
-    width: 1024,
-    height: 1024,
-    kind: "guide",
-  },
-  {
-    id: "magnet-yours",
-    groupId: "signs",
-    src: "/mockups/magnet-yours.svg",
-    alt: "Illustration of a 9 by 12 inch magnetic door sign with a Your Logo Here placement.",
-    caption: "Placement guide: Your Logo Here on a 9×12 magnet.",
-    width: 1024,
-    height: 1024,
-    kind: "guide",
-  },
-  {
     id: "decal-og",
     groupId: "decals",
     src: "/mockups/decal-og.svg",
@@ -763,11 +724,11 @@ export const featured: FeaturedCategory[] = [
   },
   {
     id: "stickers",
-    title: "Stickers & Vehicle Signs",
-    text: "Die-cut packs, custom decals, bumper stickers, and magnetic door signs.",
+    title: "Stickers & Decals",
+    text: "Die-cut packs, custom decals, bumper stickers, and car door decals.",
     href: "/merch/catalog#stickers",
     image: "/mockups/signs-feature.svg",
-    alt: "Illustration of a die-cut sticker and a vehicle door sign.",
+    alt: "Illustration of a die-cut sticker and a vehicle door decal.",
     width: 1024,
     height: 1024,
   },
