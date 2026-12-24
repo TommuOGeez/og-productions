@@ -133,7 +133,7 @@ export function EbikeEstimator() {
                 ))}
               </ul>
               <p className="ebike-hint">
-                Labor is billed for the time the work takes at the hourly rate shown. The estimate is
+                Labor is billed for the time the work takes at the hourly rate shown, with a $20 minimum service fee for the first hour no matter the time. The estimate is
                 confirmed before any work begins.
               </p>
               <div className="ebike-actions">

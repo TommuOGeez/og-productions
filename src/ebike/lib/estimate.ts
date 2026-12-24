@@ -2,6 +2,7 @@ import {
   getBikeType,
   getServiceItem,
   laborTypeLabels,
+  minimumServiceFee,
   pricingDisclaimer,
   rateLabel,
   serviceCategories,
@@ -15,7 +16,7 @@ export type EstimateLine = {
   id: string;
   label: string;
   laborType: LaborType;
-  /** "$40/hr", "$50/hr", or "Free". */
+  /** "$30/hr", "$50/hr", or "Free". */
   rate: string;
   detail?: string;
 };
@@ -23,7 +24,7 @@ export type EstimateLine = {
 export type Estimate = {
   lines: EstimateLine[];
   notes: string[];
-  /** Hourly rates that apply to the selection, e.g. "Mechanical $40/hr". */
+  /** Hourly rates that apply to the selection, e.g. "Mechanical $30/hr". */
   rates: string[];
   bike: BikeType;
   categoryIds: ServiceCategoryId[];
@@ -133,6 +134,7 @@ export function buildEstimate(bikeTypeId: string, itemIds: readonly string[]): E
       rates.push(`${laborTypeLabels[type]} labor ${rateLabel(type)}`);
     }
   }
+  if (priced.some((entry) => entry.item.laborType !== "free")) rates.push(`Minimum service fee: $${minimumServiceFee} for the first hour, no matter the time`);
   if (priced.some((entry) => entry.item.laborType === "free")) rates.push("Test ride: Free");
   if (priced.some((entry) => entry.item.id === "tuneup")) {
     notes.push("The test ride after a tune-up is free.");

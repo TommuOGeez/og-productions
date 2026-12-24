@@ -118,9 +118,9 @@ const pages = [
     route: "/ebike/services",
     title: "Services & Pricing · Florence E-Bike Repair",
     description:
-      "E-bike repair in Florence, Oregon: mechanical labor $40/hr, electrical/electronic labor $50/hr, and free test rides. Parts quoted separately.",
+      "E-bike repair in Florence, Oregon: mechanical labor $30/hr, electrical/electronic labor $50/hr, a $20 minimum service fee for the first hour no matter the time, and free test rides. Parts quoted separately.",
     h1: "Florence E-Bike Repair services and pricing",
-    body: "Mechanical e-bike labor is a flat $40/hr and electrical/electronic labor is a flat $50/hr. Test rides are free. Parts quoted separately.",
+    body: "Mechanical e-bike labor is a flat $30/hr and electrical/electronic labor is a flat $50/hr. There is a $20 minimum service fee for the first hour, no matter how little time the work takes. Test rides are free. Parts quoted separately.",
     links: ebikeLinks,
     ld: [ebikeBiz],
   },
