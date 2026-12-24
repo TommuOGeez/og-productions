@@ -4,7 +4,7 @@
  */
 
 export const pricingDisclaimer =
-  "Mechanical labor is $30 per hour and electrical/electronic labor is $50 per hour, the same rate across every service of that kind. There is a $20 minimum service fee for the first hour, no matter how little time the work takes. Test rides are free. Parts are quoted separately. We confirm the estimate before any work begins.";
+  "Mechanical labor is $30 per hour and electrical/electronic labor is $50 per hour, the same rate across every service of that kind. There is a $20 minimum service fee for the first hour, no matter how little time the work takes. Parts are quoted separately. We confirm the estimate before any work begins.";
 
 export type ServiceCategoryId =
   | "electrical"
@@ -13,31 +13,28 @@ export type ServiceCategoryId =
   | "brakes"
   | "tuneup"
   | "custom"
-  | "testride";
 
 export type DiagnosticGroup = "electrical" | "battery";
 
-export type LaborType = "mechanical" | "electrical" | "free";
+export type LaborType = "mechanical" | "electrical";
 
 export const laborRates: Record<LaborType, number> = {
   mechanical: 30,
   electrical: 50,
-  free: 0,
 };
 
-/** Minimum service fee for the first hour, regardless of how little time the work takes. Does not apply to a free test ride on its own. */
+/** Minimum service fee for the first hour, regardless of how little time the work takes. */
 export const minimumServiceFee = 20;
 
 
 export const laborTypeLabels: Record<LaborType, string> = {
   mechanical: "Mechanical",
   electrical: "Electrical",
-  free: "Test ride",
 };
 
-/** "$30/hr", "$50/hr", or "Free". */
+/** "$30/hr" or "$50/hr". */
 export function rateLabel(laborType: LaborType): string {
-  return laborType === "free" ? "Free" : "$" + laborRates[laborType] + "/hr";
+  return "$" + laborRates[laborType] + "/hr";
 }
 
 export type ServiceItem = {
@@ -249,14 +246,14 @@ export const serviceCategories: ServiceCategory[] = [
     id: "tuneup",
     name: "Full e-bike tune-up",
     summary:
-      "One pass for safety and function, then a test ride. It is not a blank check for every worn part on the bike.",
+      "One pass for safety and function. It is not a blank check for every worn part on the bike.",
     items: [
       {
         id: "tuneup",
         name: "Full e-bike tune-up",
         builderLabel: "Full safety tune-up",
         summary:
-          "Safety bolt check, brake and gear tune, electrical connector inspection, tire pressure, and a test ride (the test ride is free). Mechanical labor at the flat hourly rate. It does not include a hydraulic bleed, new tires, pads, or internal controller repair. Those are quoted if the tune-up turns them up.",
+          "Safety bolt check, brake and gear tune, electrical connector inspection, tire pressure. Mechanical labor at the flat hourly rate. It does not include a hydraulic bleed, new tires, pads, or internal controller repair. Those are quoted if the tune-up turns them up.",
         laborType: "mechanical",
         kind: "repair",
       },
@@ -317,21 +314,6 @@ export const serviceCategories: ServiceCategory[] = [
       },
     ],
   },
-  {
-    id: "testride",
-    name: "Test rides",
-    summary: "Test rides don't cost anything.",
-    items: [
-      {
-        id: "test-ride",
-        name: "Test ride",
-        builderLabel: "Test ride",
-        summary: "A test ride before or after the work, or on its own. Test rides are free.",
-        laborType: "free",
-        kind: "repair",
-      },
-    ],
-  },
 ];
 
 export const bikeTypes = [
@@ -389,7 +371,7 @@ export const homeHighlights = [
     id: "tuneup",
     icon: "wrench",
     title: "Tune-ups",
-    text: "Bolts, brakes, gears, electrical connections, tire pressure, and a free test ride.",
+    text: "Bolts, brakes, gears, electrical connections, tire pressure.",
     href: "/ebike/services#tuneup",
     categoryIds: ["tuneup"],
     rate: "mechanical",

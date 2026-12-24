@@ -16,7 +16,7 @@ export type EstimateLine = {
   id: string;
   label: string;
   laborType: LaborType;
-  /** "$30/hr", "$50/hr", or "Free". */
+  /** "$30/hr" or "$50/hr". */
   rate: string;
   detail?: string;
 };
@@ -54,8 +54,7 @@ export function startingPriceLabel(itemId: string, _bikeId?: string): string {
   const found = getServiceItem(itemId);
   if (!found) return "";
   const unit = found.item.unit ? ` · ${found.item.unit}` : "";
-  const kind = found.item.laborType === "free" ? "" : `${laborTypeLabels[found.item.laborType]} · `;
-  return `${kind}${rateLabel(found.item.laborType)}${unit}`;
+  return `${laborTypeLabels[found.item.laborType]} · ${rateLabel(found.item.laborType)}${unit}`;
 }
 
 export function buildEstimate(bikeTypeId: string, itemIds: readonly string[]): Estimate | null {
@@ -119,7 +118,7 @@ export function buildEstimate(bikeTypeId: string, itemIds: readonly string[]): E
       rate: rateLabel(entry.item.laborType),
     };
     const detail = [
-      entry.item.laborType === "free" ? undefined : `${laborTypeLabels[entry.item.laborType]} labor`,
+      `${laborTypeLabels[entry.item.laborType]} labor`,
       entry.item.unit,
     ]
       .filter(Boolean)
@@ -134,11 +133,7 @@ export function buildEstimate(bikeTypeId: string, itemIds: readonly string[]): E
       rates.push(`${laborTypeLabels[type]} labor ${rateLabel(type)}`);
     }
   }
-  if (priced.some((entry) => entry.item.laborType !== "free")) rates.push(`Minimum service fee: $${minimumServiceFee} for the first hour, no matter the time`);
-  if (priced.some((entry) => entry.item.laborType === "free")) rates.push("Test ride: Free");
-  if (priced.some((entry) => entry.item.id === "tuneup")) {
-    notes.push("The test ride after a tune-up is free.");
-  }
+  if (priced.length > 0) rates.push(`Minimum service fee: $${minimumServiceFee} for the first hour, no matter the time`);
   if (priced.some((entry) => entry.item.variable === true)) {
     notes.push("Some of this work can take longer once the bike is on the stand. The hourly rate stays the same.");
   }

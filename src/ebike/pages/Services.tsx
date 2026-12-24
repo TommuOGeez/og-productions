@@ -13,7 +13,7 @@ import {
 export function EbikeServicesPage() {
   usePageMeta(
     `Services & Pricing · ${business.name}`,
-    "E-bike repair in Florence, Oregon: mechanical labor $30/hr, electrical/electronic labor $50/hr, and free test rides. Parts quoted separately. Pick your services and request a repair.",
+    "E-bike repair in Florence, Oregon: mechanical labor $30/hr, electrical/electronic labor $50/hr. Parts quoted separately. Pick your services and request a repair.",
   );
 
   return (
@@ -23,7 +23,7 @@ export function EbikeServicesPage() {
         <h1>Services &amp; pricing</h1>
         <p className="ebike-lede">
           Mechanical labor is a flat {rateLabel("mechanical")}, and electrical/electronic
-          labor is a flat {rateLabel("electrical")}, for every bike type. There is a ${minimumServiceFee} minimum service fee for the first hour, no matter how little time the work takes. Test rides are free. Parts
+          labor is a flat {rateLabel("electrical")}, for every bike type. There is a ${minimumServiceFee} minimum service fee for the first hour, no matter how little time the work takes. Parts
           are quoted on their own, and the estimate is confirmed before any work begins.
         </p>
         <div className="ebike-actions">
@@ -57,11 +57,6 @@ export function EbikeServicesPage() {
           <strong>{rateLabel("electrical")}</strong>
         </div>
         <div className="ebike-card">
-          <h3>Test rides</h3>
-          <p>Before or after the work, or on their own.</p>
-          <strong>Free</strong>
-        </div>
-        <div className="ebike-card">
           <h3>Minimum service fee</h3>
           <p>Applies to the first hour, no matter how little time the work takes.</p>
           <strong>${minimumServiceFee} minimum</strong>
@@ -83,7 +78,7 @@ export function EbikeServicesPage() {
               </div>
               <dl className="ebike-price-box">
                 <div>
-                  <dt>{item.laborType === "free" ? "Price" : `${laborTypeLabels[item.laborType]} labor`}</dt>
+                  <dt>{`${laborTypeLabels[item.laborType]} labor`}</dt>
                   <dd>{rateLabel(item.laborType)}</dd>
                 </div>
                 {item.unit ? (

@@ -9,19 +9,17 @@ test("service ids are unique", () => {
   assert.equal(new Set(serviceCategories.map((category) => category.id)).size, serviceCategories.length);
 });
 
-test("rates are flat: $30/hr mechanical, $50/hr electrical, free test rides", () => {
+test("rates are flat: $30/hr mechanical, $50/hr electrical, $20 minimum", () => {
   assert.equal(laborRates.mechanical, 30);
   assert.equal(laborRates.electrical, 50);
   assert.ok(laborRates.electrical > laborRates.mechanical);
-  assert.equal(laborRates.free, 0);
   assert.equal(rateLabel("mechanical"), "$30/hr");
   assert.equal(rateLabel("electrical"), "$50/hr");
-  assert.equal(rateLabel("free"), "Free");
   assert.equal(minimumServiceFee, 20);
   const items = serviceCategories.flatMap((category) => category.items);
   assert.ok(items.some((item) => item.laborType === "mechanical"));
   assert.ok(items.some((item) => item.laborType === "electrical"));
-  assert.ok(items.some((item) => item.id === "test-ride" && item.laborType === "free"));
+  assert.ok(!serviceCategories.some((category) => /test ride/i.test(category.name)));
   for (const item of items) {
     const label = startingPriceLabel(item.id, "standard");
     assert.ok(label.includes(rateLabel(item.laborType)), item.id);
@@ -59,7 +57,6 @@ test("a full tune-up absorbs brake adjustment and derailleur tuning", () => {
   assert.deepEqual(estimate.rates, ["Mechanical labor $30/hr", "Minimum service fee: $20 for the first hour, no matter the time"]);
   assert.match(estimate.notes.join(" "), /included in the full tune-up/);
   assert.match(estimate.notes.join(" "), /one brake/);
-  assert.match(estimate.notes.join(" "), /test ride after a tune-up is free/);
   assert.deepEqual(estimate.categoryIds, ["brakes", "tuneup"]);
 });
 
@@ -74,20 +71,13 @@ test("bike type does not change the hourly rate", () => {
   }
 });
 
-test("mixed selections list both hourly rates and a free test ride", () => {
-  const estimate = buildEstimate("standard", ["chain", "wiring-repair", "test-ride"]);
+test("mixed selections list both hourly rates and the minimum fee", () => {
+  const estimate = buildEstimate("standard", ["chain", "wiring-repair"]);
   assert.ok(estimate);
-  assert.deepEqual(estimate.rates, ["Mechanical labor $30/hr", "Electrical labor $50/hr", "Minimum service fee: $20 for the first hour, no matter the time", "Test ride: Free"]);
+  assert.deepEqual(estimate.rates, ["Mechanical labor $30/hr", "Electrical labor $50/hr", "Minimum service fee: $20 for the first hour, no matter the time"]);
   const details = estimateDetails(estimate);
   assert.match(details, /Chain: \$30\/hr/);
   assert.match(details, /Wiring harness repair: \$50\/hr/);
-  assert.match(details, /Test ride: Free/);
-});
-
-test("a test ride alone is free", () => {
-  const estimate = buildEstimate("standard", ["test-ride"]);
-  assert.ok(estimate);
-  assert.deepEqual(estimate.rates, ["Test ride: Free"]);
 });
 
 test("duplicate and unknown ids are ignored", () => {

@@ -94,7 +94,7 @@ export function EbikeHomePage() {
             <h2>Core services</h2>
             <p>
               Mechanical labor {rateLabel("mechanical")}. Electrical/electronic labor{" "}
-              {rateLabel("electrical")}. There is a $20 minimum service fee for the first hour, no matter how little time the work takes. Test rides are free. Parts are quoted separately after the
+              {rateLabel("electrical")}. There is a $20 minimum service fee for the first hour, no matter how little time the work takes. Parts are quoted separately after the
               bike is seen.
             </p>
           </div>
