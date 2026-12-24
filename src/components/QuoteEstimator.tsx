@@ -108,7 +108,7 @@ export function QuoteEstimator({ seed }: { seed: EstimateSeed | null }) {
 
               {product.placements.length > 1 ? (
                 <fieldset className="field">
-                  <legend>Print placement</legend>
+                  <legend>Placement</legend>
                   <div className="segment">
                     {product.placements.map((placement) => (
                       <label key={placement.id}>

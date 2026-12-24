@@ -14,10 +14,12 @@ import { money, shippingNote, sizeStepNote } from "../data/pricing";
 import { usePageMeta } from "../lib/usePageMeta";
 
 const jumps = [
-  ["shirts", "Shirts"],
-  ["jackets", "Jackets"],
+  ["shirts", "Screen Printed Shirts"],
+  ["jackets", "Screen Printed Jackets"],
+  ["embroidered-shirts", "Embroidered Shirts"],
+  ["embroidered-jackets", "Embroidered Jackets"],
   ["mugs", "Mugs"],
-  ["hats", "Hats"],
+  ["hats", "Embroidered Hats"],
   ["stickers", "Stickers"],
   ["decals", "Decals"],
   ["signs", "Signs"],
@@ -28,7 +30,7 @@ const jumps = [
 export function CatalogPage() {
   usePageMeta(
     "Catalog & Pricing | OG Productions",
-    "Standard and Premium prices for OG Productions shirts, zip hoodies, mugs, hats, stickers, custom decals, and vehicle signs in Florence, Oregon.",
+    "Standard and Premium prices for OG Productions screen printed and embroidered shirts and zip hoodies, plus mugs, embroidered hats, stickers, custom decals, and vehicle signs in Florence, Oregon.",
   );
   const [seed, setSeed] = useState<EstimateSeed | null>(null);
 
@@ -50,8 +52,9 @@ export function CatalogPage() {
         <p className="eyebrow ink">Florence, Oregon</p>
         <h1>Catalog & pricing</h1>
         <p>
-          Shirt, jacket, mug, and hat prices are per item at three quantity breaks: 1–11, 12–23,
-          and 24 or more. Stickers are priced by the pack. Custom decals are $5 each. Bumper
+          Shirts and zip hoodie jackets are screen printed, and embroidered shirts and jackets
+          are priced separately. Hats are embroidered. Shirt, jacket, mug, and hat prices are per
+          item at three quantity breaks: 1–11, 12–23, and 24 or more. Stickers are priced by the pack. Custom decals are $5 each. Bumper
           stickers and car door decals are priced for one design. Magnetic door signs are priced
           by the pair. The estimator uses these same prices. The invoice, after you approve the
           mockup, is the amount you pay.

@@ -131,6 +131,10 @@ export function Layout() {
             stickers, car door decals, and magnetic door signs is confirmed on the quote. Sizes
             2XL and up add $3 per size step on shirts and jackets.
           </p>
+          <p>
+            Smaller orders, such as 3 orders of 5 instead of one order of 15, keep more money local.
+            We support local businesses and the local economy.
+          </p>
           <p>© {new Date().getFullYear()} OG Productions, Florence, Oregon.</p>
         </div>
       </footer>

@@ -134,8 +134,8 @@ export interface FeaturedCategory {
 export const groups: ProductGroup[] = [
   {
     id: "shirts",
-    title: "Shirts",
-    lede: "Unisex tees with shipping included. Standard is a classic tee. Premium is a softer staple tee. Choose a front print, or front and back.",
+    title: "Screen Printed Shirts",
+    lede: "Screen printed unisex tees with shipping included. Standard is a classic tee. Premium is a softer staple tee. Choose a front print, or front and back.",
     notes: [
       "The quantity price is based on how many of that same shirt you order.",
       "Color is confirmed on the free mockup.",
@@ -143,12 +143,31 @@ export const groups: ProductGroup[] = [
   },
   {
     id: "jackets",
-    title: "Jackets",
-    lede: "Zip hoodie jackets with shipping included. Standard is a heavy-blend zip hoodie. Premium is a heavier fleece zip hoodie. Add the back, or the back and both sleeves.",
+    title: "Screen Printed Jackets",
+    lede: "Screen printed zip hoodie jackets with shipping included. Standard is a heavy-blend zip hoodie. Premium is a heavier fleece zip hoodie. Add the back, or the back and both sleeves.",
     notes: [
       "The quantity price is based on how many of that same jacket you order.",
       "On a zip hoodie, a front print sits on the chest.",
       "Color is confirmed on the free mockup.",
+    ],
+  },
+  {
+    id: "embroidered-shirts",
+    title: "Embroidered Shirts",
+    lede: "Embroidered unisex tees with shipping included, priced separately from screen printed shirts. Standard is a classic tee. Premium is a softer staple tee. Choose a front logo, or front and back.",
+    notes: [
+      "The quantity price is based on how many of that same shirt you order.",
+      "Thread colors are confirmed on the free mockup.",
+    ],
+  },
+  {
+    id: "embroidered-jackets",
+    title: "Embroidered Jackets",
+    lede: "Embroidered zip hoodie jackets with shipping included, priced separately from screen printed jackets. Standard is a heavy-blend zip hoodie. Premium is a heavier fleece zip hoodie. Add the back, or the back and both sleeves.",
+    notes: [
+      "The quantity price is based on how many of that same jacket you order.",
+      "On a zip hoodie, a front logo sits on the chest.",
+      "Thread colors are confirmed on the free mockup.",
     ],
   },
   {
@@ -159,7 +178,7 @@ export const groups: ProductGroup[] = [
   },
   {
     id: "hats",
-    title: "Hats",
+    title: "Embroidered Hats",
     lede: "One embroidered logo per hat, with shipping included. Standard is a dad hat. Premium is a snapback trucker cap.",
     notes: ["One logo on the front.", "Thread colors are confirmed on the free mockup."],
   },
@@ -209,8 +228,8 @@ export const products: Product[] = [
     kind: "priced",
     id: "shirts",
     groupId: "shirts",
-    name: "T-shirt",
-    summary: "Classic or softer unisex tee, front only or front and back.",
+    name: "Screen printed T-shirt",
+    summary: "Screen printed classic or softer unisex tee, front only or front and back.",
     shipping: "included",
     sizeStepUsd: 3,
     grades: [
@@ -218,13 +237,13 @@ export const products: Product[] = [
         id: "standard",
         label: "Standard",
         description: "Unisex classic tee.",
-        lineName: "T-shirt, Standard",
+        lineName: "Screen printed T-shirt, Standard",
       },
       {
         id: "premium",
         label: "Premium",
         description: "Softer unisex staple tee.",
-        lineName: "T-shirt, Premium",
+        lineName: "Screen printed T-shirt, Premium",
       },
     ],
     placements: [
@@ -246,8 +265,8 @@ export const products: Product[] = [
     kind: "priced",
     id: "jackets",
     groupId: "jackets",
-    name: "Zip hoodie jacket",
-    summary: "Heavy-blend or heavier fleece zip hoodie, with up to a full front, back, and both sleeves.",
+    name: "Screen printed zip hoodie jacket",
+    summary: "Screen printed heavy-blend or heavier fleece zip hoodie, with up to a full front, back, and both sleeves.",
     shipping: "included",
     sizeStepUsd: 3,
     grades: [
@@ -255,13 +274,13 @@ export const products: Product[] = [
         id: "standard",
         label: "Standard",
         description: "Heavy-blend zip hoodie.",
-        lineName: "Zip hoodie jacket, Standard",
+        lineName: "Screen printed zip hoodie jacket, Standard",
       },
       {
         id: "premium",
         label: "Premium",
         description: "Heavier fleece zip hoodie.",
-        lineName: "Zip hoodie jacket, Premium",
+        lineName: "Screen printed zip hoodie jacket, Premium",
       },
     ],
     placements: [
@@ -282,6 +301,101 @@ export const products: Product[] = [
         label: "2-sided + both sleeves",
         description: "Print on the front, the back, and both sleeves.",
         prices: { standard: jacketSleeves, premium: jacketSleevesPremium },
+      },
+    ],
+  },
+  {
+    kind: "priced",
+    id: "embroidered-shirts",
+    groupId: "embroidered-shirts",
+    name: "Embroidered T-shirt",
+    summary: "Embroidered classic or softer unisex tee, front only or front and back.",
+    shipping: "included",
+    sizeStepUsd: 3,
+    grades: [
+      {
+        id: "standard",
+        label: "Standard",
+        description: "Unisex classic tee, embroidered.",
+        lineName: "Embroidered T-shirt, Standard",
+      },
+      {
+        id: "premium",
+        label: "Premium",
+        description: "Softer unisex staple tee, embroidered.",
+        lineName: "Embroidered T-shirt, Premium",
+      },
+    ],
+    placements: [
+      {
+        id: "front",
+        label: "1-sided (front)",
+        description: "Embroidery on the front.",
+        prices: {
+          standard: { qty1: 26, qty12: 25, qty24: 24 },
+          premium: { qty1: 30, qty12: 29, qty24: 28 },
+        },
+      },
+      {
+        id: "both",
+        label: "2-sided (front + back)",
+        description: "Embroidery on the front and the back.",
+        prices: {
+          standard: { qty1: 36, qty12: 35, qty24: 34 },
+          premium: { qty1: 40, qty12: 39, qty24: 38 },
+        },
+      },
+    ],
+  },
+  {
+    kind: "priced",
+    id: "embroidered-jackets",
+    groupId: "embroidered-jackets",
+    name: "Embroidered zip hoodie jacket",
+    summary: "Embroidered heavy-blend or heavier fleece zip hoodie, with up to a full front, back, and both sleeves.",
+    shipping: "included",
+    sizeStepUsd: 3,
+    grades: [
+      {
+        id: "standard",
+        label: "Standard",
+        description: "Heavy-blend zip hoodie, embroidered.",
+        lineName: "Embroidered zip hoodie jacket, Standard",
+      },
+      {
+        id: "premium",
+        label: "Premium",
+        description: "Heavier fleece zip hoodie, embroidered.",
+        lineName: "Embroidered zip hoodie jacket, Premium",
+      },
+    ],
+    placements: [
+      {
+        id: "front",
+        label: "1-sided (front)",
+        description: "Embroidery on the front.",
+        prices: {
+          standard: { qty1: 52, qty12: 51, qty24: 50 },
+          premium: { qty1: 66, qty12: 65, qty24: 64 },
+        },
+      },
+      {
+        id: "both",
+        label: "2-sided (front + back)",
+        description: "Embroidery on the front and the back.",
+        prices: {
+          standard: { qty1: 60, qty12: 59, qty24: 58 },
+          premium: { qty1: 75, qty12: 74, qty24: 73 },
+        },
+      },
+      {
+        id: "sleeves",
+        label: "2-sided + both sleeves",
+        description: "Embroidery on the front, the back, and both sleeves.",
+        prices: {
+          standard: { qty1: 78, qty12: 77, qty24: 76 },
+          premium: { qty1: 94, qty12: 93, qty24: 92 },
+        },
       },
     ],
   },
@@ -587,8 +701,8 @@ export const gallery: GalleryImage[] = [
 export const featured: FeaturedCategory[] = [
   {
     id: "shirts",
-    title: "Shirts",
-    text: "Classic and softer tees, printed on the front or on both sides.",
+    title: "Screen Printed Shirts",
+    text: "Classic and softer tees, screen printed on the front or on both sides.",
     href: "/merch/catalog#shirts",
     image: "/mockups/tshirt-og.jpg",
     alt: "White t-shirt with the OG Productions logo.",
@@ -598,14 +712,34 @@ export const featured: FeaturedCategory[] = [
   },
   {
     id: "jackets",
-    title: "Jackets",
-    text: "Zip hoodies with a front logo, a back print, and sleeve marks.",
+    title: "Screen Printed Jackets",
+    text: "Zip hoodies, screen printed with a front logo, a back print, and sleeve marks.",
     href: "/merch/catalog#jackets",
     image: "/mockups/jacket-og.jpg",
     alt: "Navy OG Productions zip hoodie from the front and the back.",
     width: 1152,
     height: 864,
     wide: true,
+  },
+  {
+    id: "embroidered-shirts",
+    title: "Embroidered Shirts",
+    text: "Classic and softer tees with an embroidered logo on the front or on both sides.",
+    href: "/merch/catalog#embroidered-shirts",
+    image: "/mockups/tshirt-yourlogo.jpg",
+    alt: "T-shirt with a Your Logo Here placement.",
+    width: 1024,
+    height: 1024,
+  },
+  {
+    id: "embroidered-jackets",
+    title: "Embroidered Jackets",
+    text: "Zip hoodies with an embroidered front logo, back logo, and sleeve marks.",
+    href: "/merch/catalog#embroidered-jackets",
+    image: "/mockups/jacket-yourbrand.jpg",
+    alt: "Zip hoodie with a Your Brand Here placement.",
+    width: 1152,
+    height: 864,
   },
   {
     id: "mugs",

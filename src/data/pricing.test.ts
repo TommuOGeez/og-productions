@@ -7,6 +7,7 @@ import {
   business,
   featured,
   gallery,
+  groups,
   products,
   type PricedProduct,
 } from "./catalog.ts";
@@ -72,6 +73,18 @@ describe("verified retail prices", () => {
     expectPrice("mugs", "premium", "logo", [17, 16, 15]);
     expectPrice("hats", "standard", "logo", [28, 24, 23]);
     expectPrice("hats", "premium", "logo", [32, 28, 27]);
+
+    expectPrice("embroidered-shirts", "standard", "front", [26, 25, 24]);
+    expectPrice("embroidered-shirts", "standard", "both", [36, 35, 34]);
+    expectPrice("embroidered-shirts", "premium", "front", [30, 29, 28]);
+    expectPrice("embroidered-shirts", "premium", "both", [40, 39, 38]);
+
+    expectPrice("embroidered-jackets", "standard", "front", [52, 51, 50]);
+    expectPrice("embroidered-jackets", "standard", "both", [60, 59, 58]);
+    expectPrice("embroidered-jackets", "standard", "sleeves", [78, 77, 76]);
+    expectPrice("embroidered-jackets", "premium", "front", [66, 65, 64]);
+    expectPrice("embroidered-jackets", "premium", "both", [75, 74, 73]);
+    expectPrice("embroidered-jackets", "premium", "sleeves", [94, 93, 92]);
 
     const stickers = products.find((item) => item.id === "stickers");
     assert.ok(stickers && stickers.kind === "pack");
@@ -345,5 +358,60 @@ describe("verified retail prices", () => {
       assert.equal(blob.includes(word), false, word);
     }
     assert.equal(/\$2 per|\+\$2\b|add \$2/.test(blob), false);
+  });
+});
+
+describe("screen printed and embroidered clothing", () => {
+  const pricedProducts = () => products.filter((item): item is PricedProduct => item.kind === "priced");
+
+  it("labels screen printed clothing and keeps embroidered clothing separate", () => {
+    assert.match(priced("shirts").name, /screen printed/i);
+    assert.match(priced("jackets").name, /screen printed/i);
+    assert.equal(priced("shirts").groupId, "shirts");
+    assert.equal(priced("jackets").groupId, "jackets");
+    assert.match(priced("embroidered-shirts").name, /embroidered/i);
+    assert.match(priced("embroidered-jackets").name, /embroidered/i);
+    assert.notEqual(priced("embroidered-shirts").groupId, priced("shirts").groupId);
+    assert.notEqual(priced("embroidered-jackets").groupId, priced("jackets").groupId);
+    assert.match(groups.find((group) => group.id === "shirts")?.title ?? "", /screen printed/i);
+    assert.match(groups.find((group) => group.id === "jackets")?.title ?? "", /screen printed/i);
+    assert.match(groups.find((group) => group.id === "embroidered-shirts")?.title ?? "", /embroidered/i);
+    assert.match(groups.find((group) => group.id === "embroidered-jackets")?.title ?? "", /embroidered/i);
+    assert.match(priced("hats").summary, /embroidered/i);
+  });
+
+  it("prices embroidered clothing above the matching screen printed item", () => {
+    for (const [screenId, embroideredId] of [
+      ["shirts", "embroidered-shirts"],
+      ["jackets", "embroidered-jackets"],
+    ] as const) {
+      const screen = priced(screenId);
+      const embroidered = priced(embroideredId);
+      for (const placement of screen.placements) {
+        const match = embroidered.placements.find((item) => item.id === placement.id);
+        assert.ok(match, placement.id);
+        for (const grade of ["standard", "premium"] as const) {
+          for (const tier of ["qty1", "qty12", "qty24"] as const) {
+            assert.ok(
+              match.prices[grade][tier] > placement.prices[grade][tier],
+              `${embroideredId} ${grade} ${placement.id} ${tier}`,
+            );
+          }
+        }
+      }
+    }
+  });
+
+  it("never gives two consecutive quantity tiers the same price", () => {
+    for (const product of pricedProducts()) {
+      for (const placement of product.placements) {
+        for (const grade of ["standard", "premium"] as const) {
+          const { qty1, qty12, qty24 } = placement.prices[grade];
+          const label = `${product.id} ${grade} ${placement.id}`;
+          assert.ok(qty12 < qty1, label);
+          assert.ok(qty24 < qty12, label);
+        }
+      }
+    }
   });
 });
