@@ -1,26 +1,30 @@
 import {
   getBikeType,
   getServiceItem,
+  laborTypeLabels,
   pricingDisclaimer,
+  rateLabel,
   serviceCategories,
   type BikeType,
   type DiagnosticGroup,
+  type LaborType,
   type ServiceCategoryId,
 } from "../data/services";
-import { formatMoney, roundToFive } from "./format";
 
 export type EstimateLine = {
   id: string;
   label: string;
-  amount: number;
+  laborType: LaborType;
+  /** "$65/hr", "$85/hr", or "Free". */
+  rate: string;
   detail?: string;
 };
 
 export type Estimate = {
   lines: EstimateLine[];
   notes: string[];
-  low: number;
-  high: number;
+  /** Hourly rates that apply to the selection, e.g. "Mechanical $65/hr". */
+  rates: string[];
   bike: BikeType;
   categoryIds: ServiceCategoryId[];
 };
@@ -44,46 +48,13 @@ function catalogOrder(a: Priced, b: Priced): number {
   );
 }
 
-function lineAmount(entry: Priced, bike: BikeType): EstimateLine {
-  const heavier = entry.item.fatLabor !== undefined && bike.id !== "standard";
-  let amount = entry.item.startingLabor;
-  let detail: string | undefined;
-
-  if (heavier && entry.item.fatLabor !== undefined) {
-    amount = entry.item.fatLabor;
-    detail = "Heavier-wheel labor rate";
-  } else if (entry.category.id !== "custom" && bike.multiplier !== 1) {
-    amount = Math.round(entry.item.startingLabor * bike.multiplier);
-    const percent = Math.round((bike.multiplier - 1) * 100);
-    detail = `Includes ${percent}% extra labor for this bike type`;
-  }
-
-  if (entry.item.unit) {
-    detail = detail ? `${entry.item.unit}. ${detail}` : entry.item.unit;
-  }
-
-  const line: EstimateLine = {
-    id: entry.item.id,
-    label: entry.item.name,
-    amount,
-  };
-  if (detail) line.detail = detail;
-  return line;
-}
-
-export function startingPriceLabel(itemId: string, bikeId: string): string {
+/** Rate shown next to a service in the estimate builder. Does not depend on bike type. */
+export function startingPriceLabel(itemId: string, _bikeId?: string): string {
   const found = getServiceItem(itemId);
   if (!found) return "";
-  const bike = getBikeType(bikeId);
-  const heavier = found.item.fatLabor !== undefined && bike.id !== "standard";
-  const amount =
-    heavier && found.item.fatLabor !== undefined ? found.item.fatLabor : found.item.startingLabor;
-  const fatNote =
-    !heavier && found.item.fatLabor !== undefined
-      ? ` · ${formatMoney(found.item.fatLabor)} fat/hub`
-      : "";
   const unit = found.item.unit ? ` · ${found.item.unit}` : "";
-  return `From ${formatMoney(amount)}${fatNote}${unit}`;
+  const kind = found.item.laborType === "free" ? "" : `${laborTypeLabels[found.item.laborType]} · `;
+  return `${kind}${rateLabel(found.item.laborType)}${unit}`;
 }
 
 export function buildEstimate(bikeTypeId: string, itemIds: readonly string[]): Estimate | null {
@@ -123,7 +94,7 @@ export function buildEstimate(bikeTypeId: string, itemIds: readonly string[]): E
 
   const winners: Priced[] = [];
   for (const [group, entries] of grouped) {
-    const sorted = [...entries].sort((a, b) => b.item.startingLabor - a.item.startingLabor);
+    const sorted = [...entries].sort(catalogOrder);
     const winner = sorted[0];
     if (!winner) continue;
     winners.push(winner);
@@ -133,38 +104,58 @@ export function buildEstimate(bikeTypeId: string, itemIds: readonly string[]): E
       const verb = covered.length === 1 ? "is" : "are";
       const visit = group === "electrical" ? "electrical" : "battery";
       notes.push(
-        `${names} ${verb} covered in the same ${visit} diagnostic visit, so only the higher rate is used.`,
+        `${names} ${verb} covered in the same ${visit} diagnostic visit, so the time is billed once.`,
       );
     }
   }
 
   const priced = [...winners, ...standalone].sort(catalogOrder);
-  const lines = priced.map((entry) => lineAmount(entry, bike));
-  const low = lines.reduce((sum, line) => sum + line.amount, 0);
-  const customInstall = priced.some(
-    (entry) => entry.category.id === "custom" && entry.item.variable === true,
-  );
-  const variable = priced.some((entry) => entry.item.variable === true);
-  const spread = customInstall ? 0.5 : variable ? 0.35 : 0.15;
-  let high = roundToFive(low * (1 + spread));
-  if (high <= low) high = low + 5;
+  const lines: EstimateLine[] = priced.map((entry) => {
+    const line: EstimateLine = {
+      id: entry.item.id,
+      label: entry.item.name,
+      laborType: entry.item.laborType,
+      rate: rateLabel(entry.item.laborType),
+    };
+    const detail = [
+      entry.item.laborType === "free" ? undefined : `${laborTypeLabels[entry.item.laborType]} labor`,
+      entry.item.unit,
+    ]
+      .filter(Boolean)
+      .join(". ");
+    if (detail) line.detail = detail;
+    return line;
+  });
+
+  const rates: string[] = [];
+  for (const type of ["mechanical", "electrical"] as const) {
+    if (priced.some((entry) => entry.item.laborType === type)) {
+      rates.push(`${laborTypeLabels[type]} labor ${rateLabel(type)}`);
+    }
+  }
+  if (priced.some((entry) => entry.item.laborType === "free")) rates.push("Test ride: Free");
+  if (priced.some((entry) => entry.item.id === "tuneup")) {
+    notes.push("The test ride after a tune-up is free.");
+  }
+  if (priced.some((entry) => entry.item.variable === true)) {
+    notes.push("Some of this work can take longer once the bike is on the stand. The hourly rate stays the same.");
+  }
 
   const perBrake = priced.filter((entry) => entry.item.unit === "one brake");
   if (perBrake.length > 0) {
     notes.push(`${joinNames(perBrake.map((entry) => entry.item.name))}: labor is for one brake.`);
   }
-  if (customInstall) {
+  if (priced.some((entry) => entry.category.id === "custom" && entry.item.variable === true)) {
     notes.push(
-      "Custom installation labor is a starting point. The quote is confirmed after fitment is seen, and parts are listed before they are ordered.",
+      "Custom installation time is confirmed after fitment is seen, and parts are listed before they are ordered.",
     );
   }
-  notes.push("Parts are quoted separately.");
+  notes.push("Labor is billed for the time the work takes. Parts are quoted separately.");
 
   return {
     lines,
     notes,
-    low,
-    high,
+    rates,
     bike,
     categoryIds: [...new Set(priced.map((entry) => entry.category.id))],
   };
@@ -173,7 +164,7 @@ export function buildEstimate(bikeTypeId: string, itemIds: readonly string[]): E
 export function estimateDetails(estimate: Estimate): string {
   const lines = estimate.lines.map((line) => {
     const extra = line.detail ? ` (${line.detail})` : "";
-    return `- ${line.label}: ${formatMoney(line.amount)} starting labor${extra}`;
+    return `- ${line.label}: ${line.rate}${extra}`;
   });
   return [
     `Bike type: ${estimate.bike.label}`,
@@ -181,7 +172,7 @@ export function estimateDetails(estimate: Estimate): string {
     "Selected on the estimate builder:",
     ...lines,
     "",
-    `Rough labor range: ${formatMoney(estimate.low)}–${formatMoney(estimate.high)}`,
+    `Rates: ${estimate.rates.join(" · ")}`,
     "",
     ...estimate.notes.map((note) => `- ${note}`),
     "",

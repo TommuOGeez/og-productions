@@ -2,7 +2,6 @@ import { useMemo } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { bikeTypes, pricingDisclaimer, serviceCategories } from "../data/services";
 import { buildEstimate, startingPriceLabel } from "../lib/estimate";
-import { formatMoney } from "../lib/format";
 
 function readIds(value: string | null): string[] {
   if (!value) return [];
@@ -52,10 +51,10 @@ export function EbikeEstimator() {
     <section className="ebike-estimator" id="estimate" aria-labelledby="estimate-title">
       <div className="ebike-estimator-head">
         <p className="ebike-kicker">Estimate builder</p>
-        <h2 id="estimate-title">Rough labor range</h2>
+        <h2 id="estimate-title">Pick the work you need</h2>
         <p>
-          Check the work you need. Overlapping diagnostic checks in the same visit are charged once.
-          The number is starting labor only. {pricingDisclaimer}
+          Check the work you need. Overlapping diagnostic checks in the same visit are counted once.
+          {" "}{pricingDisclaimer}
         </p>
       </div>
       <div className="ebike-estimator-body">
@@ -79,7 +78,7 @@ export function EbikeEstimator() {
             </div>
           </fieldset>
           <p className="ebike-hint">
-            Fat-tire, cargo, and custom bikes use the higher wheel rate where a job lists two prices.
+            The hourly rates are the same for every bike type.
           </p>
           {serviceCategories.map((category) => (
             <fieldset key={category.id} className="ebike-fieldset">
@@ -111,17 +110,19 @@ export function EbikeEstimator() {
         <aside className="ebike-summary" aria-live="polite">
           {estimate ? (
             <>
-              <p className="ebike-range-label">Rough labor range</p>
-              <p className="ebike-range">
-                {formatMoney(estimate.low)}
-                <span> to </span>
-                {formatMoney(estimate.high)}
-              </p>
+              <p className="ebike-range-label">Your rates</p>
+              <ul className="ebike-lines">
+                {estimate.rates.map((rate) => (
+                  <li key={rate}>
+                    <span>{rate}</span>
+                  </li>
+                ))}
+              </ul>
               <ul className="ebike-lines">
                 {estimate.lines.map((line) => (
                   <li key={line.id}>
                     <span>{line.label}</span>
-                    <span>{formatMoney(line.amount)}</span>
+                    <span>{line.rate}</span>
                     {line.detail ? <small>{line.detail}</small> : null}
                   </li>
                 ))}
@@ -132,8 +133,8 @@ export function EbikeEstimator() {
                 ))}
               </ul>
               <p className="ebike-hint">
-                The top of the range leaves room for stuck hardware, access, and setup. It is not a
-                promise to spend that much.
+                Labor is billed for the time the work takes at the hourly rate shown. The estimate is
+                confirmed before any work begins.
               </p>
               <div className="ebike-actions">
                 <button type="button" className="ebike-btn ebike-btn-rust" onClick={book}>
@@ -146,7 +147,7 @@ export function EbikeEstimator() {
             </>
           ) : (
             <>
-              <p className="ebike-range-label">Rough labor range</p>
+              <p className="ebike-range-label">Your rates</p>
               <p className="ebike-empty">Select at least one service.</p>
               <p className="ebike-hint">{pricingDisclaimer}</p>
               <button type="button" className="ebike-btn ebike-btn-rust" disabled>

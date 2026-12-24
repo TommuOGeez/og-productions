@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../../lib/usePageMeta";
 import { business, locationLabel } from "../data/business";
-import { homeHighlights, lowestStartingLabor } from "../data/services";
-import { formatMoney } from "../lib/format";
+import { highlightRateLabel, homeHighlights, rateLabel } from "../data/services";
 
 const steps = [
   {
@@ -45,7 +44,7 @@ export function EbikeHomePage() {
               </Link>
             </div>
             <p className="ebike-hero-link">
-              <Link to="/ebike/services#estimate">Or build a rough labor estimate</Link>
+              <Link to="/ebike/services#estimate">Or pick your services</Link>
             </p>
             <ul className="ebike-facts">
               <li>Drop-off in {business.city}</li>
@@ -93,18 +92,20 @@ export function EbikeHomePage() {
           <div className="ebike-section-head">
             <p className="ebike-kicker">On the bench</p>
             <h2>Core services</h2>
-            <p>Starting labor only. Parts are quoted separately after the bike is seen.</p>
+            <p>
+              Mechanical labor {rateLabel("mechanical")}. Electrical/electronic labor{" "}
+              {rateLabel("electrical")}. Test rides are free. Parts are quoted separately after the
+              bike is seen.
+            </p>
           </div>
           <div className="ebike-card-grid">
             {homeHighlights.map((item) => {
-              const from = lowestStartingLabor(item.categoryIds);
-              const prefix = item.priceKind === "planning" ? "Planning from" : "From";
               return (
                 <Link key={item.id} className="ebike-card" to={item.href}>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                   <strong>
-                    {prefix} {formatMoney(from)} labor
+                    {highlightRateLabel(item.rate)}
                   </strong>
                 </Link>
               );

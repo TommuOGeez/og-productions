@@ -1,11 +1,10 @@
 /**
- * Starting labor estimates in US dollars. Parts are never included.
+ * Flat hourly labor rates in US dollars. Parts are never included.
  * The rate card, home page, and estimate builder all read this file.
- * These are starter rates — confirm them before the site takes jobs.
  */
 
 export const pricingDisclaimer =
-  "Prices are starting labor estimates in US dollars. Parts are quoted separately. We confirm the price before any work begins.";
+  "Mechanical labor is $65 per hour and electrical/electronic labor is $85 per hour, the same rate across every service of that kind. Test rides are free. Parts are quoted separately. We confirm the estimate before any work begins.";
 
 export type ServiceCategoryId =
   | "electrical"
@@ -13,9 +12,29 @@ export type ServiceCategoryId =
   | "tires"
   | "brakes"
   | "tuneup"
-  | "custom";
+  | "custom"
+  | "testride";
 
 export type DiagnosticGroup = "electrical" | "battery";
+
+export type LaborType = "mechanical" | "electrical" | "free";
+
+export const laborRates: Record<LaborType, number> = {
+  mechanical: 65,
+  electrical: 85,
+  free: 0,
+};
+
+export const laborTypeLabels: Record<LaborType, string> = {
+  mechanical: "Mechanical",
+  electrical: "Electrical",
+  free: "Test ride",
+};
+
+/** "$65/hr", "$85/hr", or "Free". */
+export function rateLabel(laborType: LaborType): string {
+  return laborType === "free" ? "Free" : "$" + laborRates[laborType] + "/hr";
+}
 
 export type ServiceItem = {
   id: string;
@@ -23,18 +42,16 @@ export type ServiceItem = {
   summary: string;
   /** Symptom-style label used in the estimate builder. */
   builderLabel: string;
-  /** Starting labor for a standard e-bike. */
-  startingLabor: number;
-  /** Heavier-wheel labor. Used for fat-tire, cargo, and custom bikes when set. */
-  fatLabor?: number;
+  /** Which flat hourly rate applies. */
+  laborType: LaborType;
   kind: "diagnostic" | "repair";
-  /** Diagnostics that share a visit are charged once, at the higher rate. */
+  /** Diagnostics that share a visit are counted once. */
   diagnosticGroup?: DiagnosticGroup;
   /** Omitted from the total when the full tune-up is selected. */
   includedInTuneUp?: boolean;
-  /** Scope often moves once the bike is on the stand. Widens the range. */
+  /** Scope often moves once the bike is on the stand. */
   variable?: boolean;
-  /** Shown when the price is per brake, not per bike. */
+  /** Shown when the work is per brake, not per bike. */
   unit?: string;
 };
 
@@ -57,7 +74,7 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Display error codes",
         builderLabel: "Display shows an error code",
         summary: "Look up the code and confirm the sensor or connection behind it.",
-        startingLabor: 50,
+        laborType: "electrical",
         kind: "diagnostic",
         diagnosticGroup: "electrical",
       },
@@ -66,7 +83,7 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Throttle, PAS, and brake-cutoff faults",
         builderLabel: "Throttle, pedal assist, or brake cutoff is wrong",
         summary: "Find why assist dies, sticks, or ignores a brake lever.",
-        startingLabor: 60,
+        laborType: "electrical",
         kind: "diagnostic",
         diagnosticGroup: "electrical",
       },
@@ -75,7 +92,7 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Controller testing",
         builderLabel: "No power, cuts out, or a controller fault",
         summary: "Power-up and controller response, including the display when the bike has one.",
-        startingLabor: 85,
+        laborType: "electrical",
         kind: "diagnostic",
         diagnosticGroup: "electrical",
       },
@@ -85,7 +102,7 @@ export const serviceCategories: ServiceCategory[] = [
         builderLabel: "Damaged wiring or a broken connector",
         summary:
           "Broken pins, crushed leads, and corroded plugs. Connectors and wire are parts, quoted before they are ordered.",
-        startingLabor: 95,
+        laborType: "electrical",
         kind: "repair",
         variable: true,
       },
@@ -102,7 +119,7 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Charger diagnostics",
         builderLabel: "Charger light or output looks wrong",
         summary: "Confirm the charger is putting out the right voltage before blaming the battery.",
-        startingLabor: 40,
+        laborType: "electrical",
         kind: "diagnostic",
         diagnosticGroup: "battery",
       },
@@ -111,7 +128,7 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Voltage and load check",
         builderLabel: "Battery dies early or will not take a charge",
         summary: "Resting voltage plus a load check, to see if the pack delivers power or only shows a full bar.",
-        startingLabor: 50,
+        laborType: "electrical",
         kind: "diagnostic",
         diagnosticGroup: "battery",
       },
@@ -120,7 +137,7 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Connector replacement",
         builderLabel: "Battery or charger connector is damaged",
         summary: "Worn charge ports and discharge plugs. The new connector is parts, quoted before it is ordered.",
-        startingLabor: 60,
+        laborType: "electrical",
         kind: "repair",
         variable: true,
       },
@@ -130,16 +147,15 @@ export const serviceCategories: ServiceCategory[] = [
     id: "tires",
     name: "Tires, tubes & wheels",
     summary:
-      "A standard tube swap and a rear hub-motor fat tire are different jobs. The rate follows the wheel.",
+      "Flat repairs, tire swaps, and wheel truing, including fat tires and rear hub-motor wheels. All mechanical labor is the same hourly rate.",
     items: [
       {
         id: "flat",
         name: "Flat repair",
         builderLabel: "Flat tire",
         summary:
-          "One wheel. Fat tires and rear hub-motor wheels take longer because of the casing, connectors, and torque arms.",
-        startingLabor: 32,
-        fatLabor: 65,
+          "One wheel. Fat tires and rear hub-motor wheels can take longer because of the casing, connectors, and torque arms.",
+        laborType: "mechanical",
         kind: "repair",
       },
       {
@@ -147,8 +163,7 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Tire swap",
         builderLabel: "Replace a tire",
         summary: "Mount and seat a tire you bring, or one ordered for the bike.",
-        startingLabor: 36,
-        fatLabor: 55,
+        laborType: "mechanical",
         kind: "repair",
       },
       {
@@ -156,8 +171,7 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Spoke and truing check",
         builderLabel: "Loose spokes or a wheel out of true",
         summary: "Loose or broken spokes and a true. A rim that is beyond truing is quoted before it is replaced.",
-        startingLabor: 45,
-        fatLabor: 65,
+        laborType: "mechanical",
         kind: "repair",
         variable: true,
       },
@@ -167,14 +181,14 @@ export const serviceCategories: ServiceCategory[] = [
     id: "brakes",
     name: "Brakes & drivetrain",
     summary:
-      "Pads, cables, and hydraulic bleeds are priced per brake. Drivetrain lines are install labor. Chains, cassettes, and hangers are parts.",
+      "Pads, cables, and hydraulic bleeds are done per brake. Chains, cassettes, and hangers are parts. All of it is mechanical labor at the flat hourly rate.",
     items: [
       {
         id: "brake-adjust",
         name: "Mechanical brake adjustment",
         builderLabel: "Mechanical brakes need a cable and alignment adjustment",
         summary: "Cable tension, rotor rub, and lever feel.",
-        startingLabor: 28,
+        laborType: "mechanical",
         kind: "repair",
         includedInTuneUp: true,
       },
@@ -183,8 +197,8 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Brake pad replacement",
         builderLabel: "Brake pad replacement",
         summary:
-          "Labor for one brake. Pads are parts. A second brake is the same labor again, confirmed in the estimate.",
-        startingLabor: 40,
+          "One brake. Pads are parts. A second brake adds its own labor time, confirmed in the estimate.",
+        laborType: "mechanical",
         kind: "repair",
         unit: "one brake",
       },
@@ -193,8 +207,8 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Hydraulic brake bleed",
         builderLabel: "Hydraulic brake bleed",
         summary:
-          "Labor for one brake. A standard bleed includes fluid. Leaking calipers or crushed lines are quoted before any further work.",
-        startingLabor: 70,
+          "One brake. A standard bleed includes fluid. Leaking calipers or crushed lines are quoted before any further work.",
+        laborType: "mechanical",
         kind: "repair",
         variable: true,
         unit: "one brake",
@@ -204,7 +218,7 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Chain",
         builderLabel: "Chain install",
         summary: "Size and install. The chain is parts.",
-        startingLabor: 32,
+        laborType: "mechanical",
         kind: "repair",
       },
       {
@@ -212,7 +226,7 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Cassette",
         builderLabel: "Cassette install",
         summary: "Removal and install. The cassette is parts. A worn freehub body is quoted separately.",
-        startingLabor: 40,
+        laborType: "mechanical",
         kind: "repair",
       },
       {
@@ -221,7 +235,7 @@ export const serviceCategories: ServiceCategory[] = [
         builderLabel: "Gears skip or the derailleur needs tuning",
         summary:
           "Indexing, limit screws, and a hanger alignment check. A bent hanger is parts, quoted if it needs replacing.",
-        startingLabor: 35,
+        laborType: "mechanical",
         kind: "repair",
         includedInTuneUp: true,
       },
@@ -238,8 +252,8 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Full e-bike tune-up",
         builderLabel: "Full safety tune-up",
         summary:
-          "Safety bolt check, brake and gear tune, electrical connector inspection, tire pressure, and a test ride. It does not include a hydraulic bleed, new tires, pads, or internal controller repair. Those are quoted if the tune-up turns them up.",
-        startingLabor: 130,
+          "Safety bolt check, brake and gear tune, electrical connector inspection, tire pressure, and a test ride (the test ride is free). Mechanical labor at the flat hourly rate. It does not include a hydraulic bleed, new tires, pads, or internal controller repair. Those are quoted if the tune-up turns them up.",
+        laborType: "mechanical",
         kind: "repair",
       },
     ],
@@ -248,14 +262,14 @@ export const serviceCategories: ServiceCategory[] = [
     id: "custom",
     name: "Custom builds & conversions",
     summary:
-      "A complete conversion is mechanical labor, plus wiring labor, plus parts. These numbers start the labor. The parts list is written down before anything is ordered.",
+      "A complete conversion is mechanical labor at the mechanical hourly rate, plus wiring labor at the electrical hourly rate, plus parts. The parts list is written down before anything is ordered.",
     items: [
       {
         id: "consult",
         name: "Build consult and system plan",
         builderLabel: "Plan a conversion or custom build",
         summary: "Motor type, controller match, battery fit, and a written parts list before anything is bought.",
-        startingLabor: 80,
+        laborType: "electrical",
         kind: "diagnostic",
       },
       {
@@ -263,8 +277,8 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Hub or brushed-motor setup",
         builderLabel: "Hub or brushed-motor install labor",
         summary:
-          "Mechanical install of a kit: mounts, torque arms, and brake clearance. A plug-and-play kit lands near this number. Mixed parts land higher. Wiring is separate when the kit has no finished harness.",
-        startingLabor: 280,
+          "Mechanical install of a kit: mounts, torque arms, and brake clearance. Mixed parts can take longer. Wiring is separate when the kit has no finished harness.",
+        laborType: "mechanical",
         kind: "repair",
         variable: true,
       },
@@ -274,7 +288,7 @@ export const serviceCategories: ServiceCategory[] = [
         builderLabel: "Mid-drive install labor",
         summary:
           "Mechanical install, including chainline and bottom-bracket fit. Parts and a mismatched kit are quoted before they are ordered.",
-        startingLabor: 420,
+        laborType: "mechanical",
         kind: "repair",
         variable: true,
       },
@@ -284,7 +298,7 @@ export const serviceCategories: ServiceCategory[] = [
         builderLabel: "Controller and wiring labor",
         summary:
           "Controller mount, harness, throttle, pedal assist, brake cutoffs, and display. A matched kit takes less time. A mixed build takes more.",
-        startingLabor: 180,
+        laborType: "electrical",
         kind: "repair",
         variable: true,
       },
@@ -294,8 +308,23 @@ export const serviceCategories: ServiceCategory[] = [
         builderLabel: "Unfinished or nonstandard build needs diagnosis",
         summary:
           "Nonstandard wiring, mixed-brand parts, or a conversion that was never finished. This is a diagnostic session, then a quote for the repair.",
-        startingLabor: 85,
+        laborType: "electrical",
         kind: "diagnostic",
+      },
+    ],
+  },
+  {
+    id: "testride",
+    name: "Test rides",
+    summary: "Test rides don't cost anything.",
+    items: [
+      {
+        id: "test-ride",
+        name: "Test ride",
+        builderLabel: "Test ride",
+        summary: "A test ride before or after the work, or on its own. Test rides are free.",
+        laborType: "free",
+        kind: "repair",
       },
     ],
   },
@@ -306,19 +335,16 @@ export const bikeTypes = [
     id: "standard",
     label: "Standard e-bike",
     detail: "A typical hub-motor or mid-drive commuter.",
-    multiplier: 1,
   },
   {
     id: "fat-cargo",
     label: "Fat-tire or cargo",
-    detail: "Heavier wheels. Tire and wheel jobs use the higher labor rate, and other jobs add 20%.",
-    multiplier: 1.2,
+    detail: "Heavier wheels. Some tire and wheel jobs take longer, at the same hourly rate.",
   },
   {
     id: "custom",
     label: "Custom build",
-    detail: "Wheel jobs use the heavier rate until the bike is seen. Other non-custom jobs add 15%.",
-    multiplier: 1.15,
+    detail: "Labor is billed at the same flat hourly rates once the bike is seen.",
   },
 ] as const;
 
@@ -335,7 +361,7 @@ export const homeHighlights = [
     text: "No-power, cut-outs, error codes, throttles, pedal assist, and brake cutoffs.",
     href: "/ebike/services#electrical",
     categoryIds: ["electrical"],
-    priceKind: "labor",
+    rate: "electrical",
   },
   {
     id: "battery",
@@ -344,7 +370,7 @@ export const homeHighlights = [
     text: "Voltage and load, charger output, and worn charge ports — before a new pack is even discussed.",
     href: "/ebike/services#battery",
     categoryIds: ["battery"],
-    priceKind: "labor",
+    rate: "electrical",
   },
   {
     id: "rolling",
@@ -353,16 +379,16 @@ export const homeHighlights = [
     text: "Flats on fat tires and hub motors, pads, bleeds, chains, cassettes, and shifting.",
     href: "/ebike/services#tires",
     categoryIds: ["tires", "brakes"],
-    priceKind: "labor",
+    rate: "mechanical",
   },
   {
     id: "tuneup",
     icon: "wrench",
     title: "Tune-ups",
-    text: "Bolts, brakes, gears, electrical connections, tire pressure, and a test ride.",
+    text: "Bolts, brakes, gears, electrical connections, tire pressure, and a free test ride.",
     href: "/ebike/services#tuneup",
     categoryIds: ["tuneup"],
-    priceKind: "labor",
+    rate: "mechanical",
   },
   {
     id: "custom",
@@ -371,7 +397,7 @@ export const homeHighlights = [
     text: "A planning session first. Hub, brushed, mid-drive, and wiring labor are on the rate card.",
     href: "/ebike/services#custom",
     categoryIds: ["custom"],
-    priceKind: "planning",
+    rate: "custom",
   },
 ] as const satisfies ReadonlyArray<{
   id: string;
@@ -380,7 +406,7 @@ export const homeHighlights = [
   text: string;
   href: string;
   categoryIds: readonly ServiceCategoryId[];
-  priceKind: "labor" | "planning";
+  rate: "mechanical" | "electrical" | "custom";
 }>;
 
 const extraIssueCategories = [
@@ -413,10 +439,7 @@ export function getServiceItem(
   return undefined;
 }
 
-export function lowestStartingLabor(categoryIds: readonly string[]): number {
-  const amounts = serviceCategories
-    .filter((category) => categoryIds.includes(category.id))
-    .flatMap((category) => category.items.map((item) => item.startingLabor));
-  if (amounts.length === 0) return 0;
-  return Math.min(...amounts);
+export function highlightRateLabel(rate: "mechanical" | "electrical" | "custom"): string {
+  if (rate === "custom") return "Mechanical " + rateLabel("mechanical") + " · Electrical " + rateLabel("electrical");
+  return laborTypeLabels[rate] + " labor " + rateLabel(rate);
 }

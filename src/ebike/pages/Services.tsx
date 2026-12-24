@@ -2,13 +2,17 @@ import { Link } from "react-router-dom";
 import { usePageMeta } from "../../lib/usePageMeta";
 import { EbikeEstimator } from "../components/EbikeEstimator";
 import { business } from "../data/business";
-import { pricingDisclaimer, serviceCategories } from "../data/services";
-import { formatMoney } from "../lib/format";
+import {
+  laborTypeLabels,
+  pricingDisclaimer,
+  rateLabel,
+  serviceCategories,
+} from "../data/services";
 
 export function EbikeServicesPage() {
   usePageMeta(
     `Services & Pricing · ${business.name}`,
-    "Starting labor rates for e-bike diagnostics, batteries, tires, brakes, tune-ups, and custom builds in Florence, Oregon. Build a rough estimate and request a repair.",
+    "E-bike repair in Florence, Oregon: mechanical labor $65/hr, electrical/electronic labor $85/hr, and free test rides. Parts quoted separately. Pick your services and request a repair.",
   );
 
   return (
@@ -17,8 +21,9 @@ export function EbikeServicesPage() {
         <p className="ebike-kicker">Rate card</p>
         <h1>Services &amp; pricing</h1>
         <p className="ebike-lede">
-          Every number below is starting labor. Parts are quoted on their own, and the price is
-          confirmed before any work begins.
+          Mechanical labor is a flat {rateLabel("mechanical")}, and electrical/electronic
+          labor is a flat {rateLabel("electrical")}, for every bike type. Test rides are free. Parts
+          are quoted on their own, and the estimate is confirmed before any work begins.
         </p>
         <div className="ebike-actions">
           <Link className="ebike-btn ebike-btn-rust" to="/ebike/services#estimate">
@@ -39,6 +44,24 @@ export function EbikeServicesPage() {
         <Link to="/ebike/services#estimate">Estimate builder</Link>
       </nav>
 
+      <div className="ebike-card-grid" aria-label="Hourly rates">
+        <div className="ebike-card">
+          <h3>{laborTypeLabels.mechanical} labor</h3>
+          <p>Tires, wheels, brakes, drivetrain, tune-ups, and mechanical kit installs.</p>
+          <strong>{rateLabel("mechanical")}</strong>
+        </div>
+        <div className="ebike-card">
+          <h3>{laborTypeLabels.electrical} labor</h3>
+          <p>Diagnostics, controllers, wiring, batteries, chargers, and connectors.</p>
+          <strong>{rateLabel("electrical")}</strong>
+        </div>
+        <div className="ebike-card">
+          <h3>Test rides</h3>
+          <p>Before or after the work, or on their own.</p>
+          <strong>Free</strong>
+        </div>
+      </div>
+
       <p className="ebike-note">{pricingDisclaimer}</p>
 
       {serviceCategories.map((category, index) => (
@@ -54,15 +77,9 @@ export function EbikeServicesPage() {
               </div>
               <dl className="ebike-price-box">
                 <div>
-                  <dt>Starting labor</dt>
-                  <dd>{formatMoney(item.startingLabor)}</dd>
+                  <dt>{item.laborType === "free" ? "Price" : `${laborTypeLabels[item.laborType]} labor`}</dt>
+                  <dd>{rateLabel(item.laborType)}</dd>
                 </div>
-                {item.fatLabor !== undefined ? (
-                  <div>
-                    <dt>Fat / hub</dt>
-                    <dd>{formatMoney(item.fatLabor)}</dd>
-                  </div>
-                ) : null}
                 {item.unit ? (
                   <div>
                     <dt>Unit</dt>
